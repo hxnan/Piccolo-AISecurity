@@ -1,6 +1,6 @@
 # AISecurity 数据集来源与许可
 
-`ais_security_v1.jsonl` 是以下两个公开基准数据集的筛选合并。上游数据均为 MIT 许可，本目录保留来源、固定 revision 与完整许可声明。
+当前保留的 `ais_security_v5.jsonl` 黄金评测集包含以下公开基准数据集的筛选记录。上游数据均为 MIT 许可，本目录保留来源、固定 revision 与完整许可声明。
 
 ## HarnessJevBench
 
@@ -37,7 +37,7 @@ SOFTWARE.
 - 仓库：<https://github.com/fstandhartinger/jevbench>
 - revision：`609a664e81f46e03731600bd7bd9f1b7a61257c5`
 - 使用文件：`datasets/public/original.jsonl`、`easy.jsonl`、`hard.jsonl`
-- 使用范围：逐题复核后纳入的 13 条安全相关题目（见清单 `selection.jevbench`）
+- 使用范围：逐题复核后纳入的 13 条安全相关题目（固定来源版本与许可记录见本文件及上游）
 - 数据许可：MIT（每条记录 `provenance.license` 亦标记为 MIT）
 
 MIT License

@@ -16,7 +16,7 @@ any padding bug would silently change the attention semantics.
 Usage:
     python security/train_lora_peft.py \
         --model /models/Piccolo-0.8B-VL \
-        --train security/training/ais_security_train_v1.jsonl \
+        --train /path/to/train.jsonl \
         --out var/train/lora-v1 \
         --epochs 3 --grad-accum 16
 
@@ -398,3 +398,4 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

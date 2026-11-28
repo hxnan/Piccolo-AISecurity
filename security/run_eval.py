@@ -193,7 +193,7 @@ def run_one(url, model, key, timeout, retries, task):
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--base-url", default="http://127.0.0.1:18604")
     parser.add_argument("--model", default="piccolo-0.8b-vl")
     parser.add_argument("--api-key-env", default="PICCOLO_API_KEY")

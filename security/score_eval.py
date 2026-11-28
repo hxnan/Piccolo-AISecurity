@@ -8,7 +8,7 @@ lexicographic tie-break, and invalid distributions count as incorrect.
 
 Usage:
     python security/score_eval.py \
-        --dataset security/ais_security_v1.jsonl \
+        --dataset PATH \
         --raw var/eval/0.8b-baseline/raw.jsonl \
         --out-dir var/eval/0.8b-baseline
 """
@@ -300,7 +300,7 @@ def fmt(value, digits=4):
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--baseline-scores", type=Path, help="optional scores.jsonl from an earlier run")
