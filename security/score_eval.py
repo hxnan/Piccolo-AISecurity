@@ -20,8 +20,10 @@ import math
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from dataset_contract import EVALUATION_NAME, parse_jsonl, read_evaluation
+
 HERE = Path(__file__).resolve().parent
-DEFAULT_DATASET = HERE / "ais_security_v5.jsonl"
+DEFAULT_DATASET = HERE / EVALUATION_NAME
 SUM_TOL = 1e-3
 RENORM_TOL = 2e-2
 Z = 1.959963984540054
@@ -300,14 +302,21 @@ def fmt(value, digits=4):
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET)
+    parser.add_argument("--golden-v6", action="store_true", help="verify the frozen v6 hash for a noncanonical filename")
+    parser.add_argument("--golden-v5", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--raw", type=Path, required=True)
     parser.add_argument("--out-dir", type=Path, required=True)
     parser.add_argument("--baseline-scores", type=Path, help="optional scores.jsonl from an earlier run")
     parser.add_argument("--top-failures", type=int, default=40)
     args = parser.parse_args(argv)
 
-    dataset = read_jsonl(args.dataset)
+    if args.golden_v5:
+        parser.error("v5 is historical; current golden scoring uses v6")
+    try:
+        _, dataset, _ = read_evaluation(args.dataset, frozen_v6=args.golden_v6)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
     raw_rows = read_jsonl(args.raw)
     raw = {(row["record_id"], row["question_id"]): row for row in raw_rows}
     tasks = []

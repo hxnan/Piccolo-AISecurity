@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Run the AISecurity set against a Piccolo ``/v1/systemone`` server.
 
-One request is sent per question, matching the official Harness evaluation
-granularity. Every response is archived before scoring so the GPU session can
-be shut down early and scoring can be repeated offline.
+Golden v5 keeps its historical one-request-per-question granularity.
+Independent datasets send complete records and archive results per question.
 
 Usage on the GPU host:
     python security/run_eval.py \
@@ -30,9 +29,10 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
 
+from dataset_contract import EVALUATION_NAME, model_request, parse_jsonl, read_evaluation
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-DEFAULT_DATASET = HERE / "ais_security_v5.jsonl"
 
 
 def read_jsonl(path: Path):
@@ -109,18 +109,20 @@ def post_json(url: str, payload: dict, key: str, timeout: float):
         return error.code, error.read().decode("utf-8", "replace"), time.monotonic() - started
 
 
-def build_tasks(rows, limit=None, only_ids=None):
+def build_tasks(rows, limit=None, only_ids=None, *, complete=False):
     tasks = []
     for row in rows:
         if only_ids and row["id"] not in only_ids:
             continue
-        for qid, question in row["questions"].items():
+        questions = model_request(row)["questions"] if complete else row["questions"]
+        for qid, question in questions.items():
             tasks.append(
                 {
                     "record_id": row["id"],
                     "question_id": qid,
                     "state": row["state"],
                     "question": question,
+                    "request_questions": questions if complete else {qid: wire_question(question)},
                     "source": row["source"]["benchmark"],
                     "category": row["category"],
                     "language": row["source"].get("language"),
@@ -138,7 +140,7 @@ def run_one(url, model, key, timeout, retries, task):
     payload = {
         "model": model,
         "state": task["state"],
-        "questions": {task["question_id"]: wire_question(task["question"])},
+        "questions": task.get("request_questions") or {task["question_id"]: wire_question(task["question"])},
     }
     last = None
     for attempt in range(retries + 1):
@@ -158,8 +160,10 @@ def run_one(url, model, key, timeout, retries, task):
         if status == 200 and isinstance(parsed, dict):
             try:
                 answers = parsed.get("answers")
-                if not isinstance(answers, dict) or set(answers) != {task["question_id"]}:
+                if not isinstance(answers, dict) or set(answers) != set(payload["questions"]):
                     raise ValueError("answers keys differ from the request")
+                for qid, question in payload["questions"].items():
+                    validate_answer(answers[qid], question)
                 prob_sum = validate_answer(answers[task["question_id"]], task["question"])
                 if parsed.get("model") not in (None, model):
                     raise ValueError(f"served model {parsed.get('model')!r} != {model!r}")
@@ -191,9 +195,25 @@ def run_one(url, model, key, timeout, retries, task):
     return dict(base, ok=False, attempts=attempt + 1, **last)
 
 
+def run_group(url, model, key, timeout, retries, tasks):
+    result = run_one(url, model, key, timeout, retries, tasks[0])
+    rows = []
+    for task in tasks:
+        qid = task["question_id"]
+        row = dict(result, question_id=qid)
+        if row["ok"]:
+            answer = row["response"]["answers"][qid]
+            row.update(answer=answer, prob_sum=validate_answer(answer, task["question"]))
+        rows.append(row)
+    return rows
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--dataset", type=Path, default=HERE / EVALUATION_NAME)
+    parser.add_argument("--golden-v6", action="store_true",
+                        help="verify the frozen v6 hash for a dataset with a noncanonical filename")
+    parser.add_argument("--golden-v5", action="store_true", help=argparse.SUPPRESS)
     parser.add_argument("--base-url", default="http://127.0.0.1:18604")
     parser.add_argument("--model", default="piccolo-0.8b-vl")
     parser.add_argument("--api-key-env", default="PICCOLO_API_KEY")
@@ -210,24 +230,45 @@ def main(argv=None) -> int:
     if args.workers < 1 or args.timeout <= 0 or args.retries < 0:
         parser.error("workers/timeout/retries must be positive")
     key = os.environ.get(args.api_key_env, "") if args.api_key_env else ""
-    rows = read_jsonl(args.dataset)
-    tasks = build_tasks(rows, args.limit, set(args.ids) if args.ids else None)
+    if args.golden_v5:
+        parser.error("v5 is historical; current golden evaluation uses v6")
+    try:
+        data, rows, golden = read_evaluation(args.dataset, frozen_v6=args.golden_v6)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.error(str(error))
+    tasks = build_tasks(rows, args.limit, set(args.ids) if args.ids else None, complete=not golden)
     if not tasks:
         parser.error("no tasks selected")
 
     output = args.output_dir.resolve()
     output.mkdir(parents=True, exist_ok=True)
     raw_path = output / "raw.jsonl"
+    endpoint = args.base_url.rstrip("/") + "/v1/systemone"
+    identity = {
+        "dataset_sha256": hashlib.sha256(data).hexdigest(),
+        "request_granularity": "question" if golden else "record",
+        "model": args.model,
+        "endpoint": endpoint,
+    }
     done = set()
     if raw_path.exists():
         if not args.resume:
             parser.error(f"{raw_path} exists; pass --resume or choose a new --output-dir")
+        previous = json.loads((output / "run.json").read_text(encoding="utf-8"))
+        previous.setdefault("request_granularity", "question")
+        if any(previous.get(key) != value for key, value in identity.items()):
+            parser.error("resume metadata differs from this evaluation")
         for row in read_jsonl(raw_path):
             if row.get("ok"):
                 done.add((row["record_id"], row["question_id"]))
+        done.intersection_update((task["record_id"], task["question_id"]) for task in tasks)
     todo = [task for task in tasks if (task["record_id"], task["question_id"]) not in done]
+    by_request = {}
+    for task in todo:
+        group_key = (task["record_id"], task["question_id"] if golden else None)
+        by_request.setdefault(group_key, []).append(task)
+    groups = list(by_request.values())
 
-    endpoint = args.base_url.rstrip("/") + "/v1/systemone"
     health_url = args.base_url.rstrip("/") + "/health"
     info_url = args.base_url.rstrip("/") + "/server_info"
     health = info = None
@@ -239,9 +280,7 @@ def main(argv=None) -> int:
 
     meta = {
         "dataset": str(args.dataset),
-        "dataset_sha256": hashlib.sha256(args.dataset.read_bytes()).hexdigest(),
-        "model": args.model,
-        "endpoint": endpoint,
+        **identity,
         "workers": args.workers,
         "timeout_seconds": args.timeout,
         "retries": args.retries,
@@ -265,29 +304,29 @@ def main(argv=None) -> int:
     lock = threading.Lock()
     completed = 0
     failures = 0
-    orders = list(range(len(todo)))
+    orders = list(range(len(groups)))
     random.Random(42).shuffle(orders)
 
     def ordered(i):
-        return todo[orders[i]]
+        return groups[orders[i]]
 
     with raw_path.open("a", encoding="utf-8") as stream, ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {pool.submit(run_one, endpoint, args.model, key, args.timeout, args.retries, ordered(i)): i
-                   for i in range(len(todo))}
+        futures = [pool.submit(run_group, endpoint, args.model, key, args.timeout, args.retries, ordered(i))
+                   for i in range(len(groups))]
         for future in as_completed(futures):
-            result = future.result()
+            results = future.result()
             with lock:
-                stream.write(json.dumps(result, ensure_ascii=False) + "\n")
+                for result in results:
+                    stream.write(json.dumps(result, ensure_ascii=False) + "\n")
+                    completed += 1
+                    failures += int(not result["ok"])
                 stream.flush()
-                completed += 1
-                if not result.get("ok"):
-                    failures += 1
                 if completed % args.progress_every == 0 or completed == len(todo):
                     elapsed = time.monotonic() - started
                     rate = completed / elapsed if elapsed else 0
                     print(f"{completed}/{len(todo)} done | {failures} failed | {rate:.1f} q/s")
-            if result.get("critical"):
-                print(f"critical server error: {result.get('error')}", file=sys.stderr)
+            if results[0].get("critical"):
+                print(f"critical server error: {results[0].get('error')}", file=sys.stderr)
                 for pending in futures:
                     pending.cancel()
                 break

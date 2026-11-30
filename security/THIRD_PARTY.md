@@ -2,6 +2,8 @@
 
 当前保留的 `ais_security_v5.jsonl` 黄金评测集包含以下公开基准数据集的筛选记录。上游数据均为 MIT 许可，本目录保留来源、固定 revision 与完整许可声明。
 
+v6 与本地种子包均从 v5 按原记录分流。记录内的来源、固定 revision 及许可沿用原件。
+
 ## HarnessJevBench
 
 - 仓库：<https://github.com/agentscope-ai/HarnessJevBench>
