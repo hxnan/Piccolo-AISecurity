@@ -6,7 +6,7 @@
 - [v6 清单与聚合分布](ais_security_v6.manifest.json)
 - [冻结 v5 原件](ais_security_v5.jsonl)及其 [历史清单](ais_security_v5.manifest.json)
 - [V5 历史评测统计](历史V5评测统计.md)
-- [数据集规范](数据集规范要求.md)和[种子泛化方向](种子泛化方向.md)
+- [数据集规范](数据集规范要求.md)和[种子泛化方向](../docs/superpowers/plans/2026-11-28-aisecurity-dataset-rebuild.md#种子泛化方向)
 - [第三方来源与许可](THIRD_PARTY.md)
 
 本地种子目录为 `var/aisecurity-v6-bootstrap/`。其中的 20 条记录、21 道题仅供生成侧参考，不直接作为训练接入文件。除该种子包外，生成侧只领用当前任务白名单中的规范和独立素材。v6、冻结 v5、旧译本、旧结果和退役阶段 3 产物留在各自受控范围。
