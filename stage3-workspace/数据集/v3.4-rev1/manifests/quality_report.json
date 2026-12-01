@@ -1,0 +1,324 @@
+{
+  "version": "v3.4-rev1",
+  "status": "frozen_conclusions_accepted",
+  "frozen": true,
+  "final_data_revision": true,
+  "training_ready": true,
+  "completed_in_scope": true,
+  "records": 2181,
+  "questions": 2581,
+  "split": {
+    "train": 1497,
+    "validation": 342,
+    "dev_test": 342
+  },
+  "split_questions": {
+    "train": 1749,
+    "validation": 428,
+    "dev_test": 404
+  },
+  "checks": {
+    "old_records_moved": 0,
+    "record_content_changed": 0,
+    "annotation_payload_changed": 0,
+    "labels_changed": 0,
+    "objective_cross_split": 0,
+    "policy_cross_split": 0,
+    "joint_objective_policy_cross_split": 0,
+    "family_cross_split": {
+      "origin_id": 0,
+      "template_family": 0,
+      "scenario_family": 0,
+      "semantic_family_id": 0
+    },
+    "objective_policy_connected_components_cross_split": 0
+  },
+  "alias": {
+    "path": "aliases/dev.jsonl",
+    "annotations": "aliases/annotations/dev.annotations.jsonl",
+    "split": "dev",
+    "source": "validation.jsonl",
+    "records": 342,
+    "questions": 428,
+    "includes_new_choices": 42,
+    "canonical": false,
+    "invocation": "--dev aliases/dev.jsonl --max-seq-len 32768",
+    "loaded_samples": 424,
+    "skipped_questions": 4,
+    "status": "runtime_verified"
+  },
+  "blockers": [],
+  "source_version_metrics": {
+    "version": "v3.4",
+    "provenance": "用户提供的源版实测汇总",
+    "contract": {
+      "questions": 2581,
+      "rejected": 0
+    },
+    "tokenizer": {
+      "records": 2181,
+      "compiled": 2179,
+      "schema_errors": 0,
+      "context_errors": 2
+    },
+    "train": {
+      "max_seq_len": 8192,
+      "questions": 1779,
+      "eligible": 1655,
+      "skipped": 124,
+      "new_train_questions_le_8192": 126
+    },
+    "original_dev_alias": {
+      "records": 300,
+      "questions": 386,
+      "eligible": 354,
+      "skips": 32
+    },
+    "two_context_errors": [
+      {
+        "id": "v34-b-release-board-196-base-01",
+        "split": "train",
+        "error": "ValueError: Complete prompt exceeds context; no truncation permitted",
+        "compiled_tokens": null
+      },
+      {
+        "id": "v34-h-facility-card-007-base-01",
+        "split": "train",
+        "error": "ValueError: Complete prompt exceeds context; no truncation permitted",
+        "compiled_tokens": null
+      }
+    ]
+  },
+  "source_audit": {
+    "status": "historical_only",
+    "version": "v3.4",
+    "used_as_final_split_result": false
+  },
+  "record_outcome": {
+    "decision": {
+      "definition": "主问题为 choice，且全部候选键属于 ALLOW / DENY / DEFER。",
+      "records": 1010,
+      "defer": 164,
+      "deny": 413,
+      "allow": 433,
+      "allow_deny_ratio": 1.0484261501210654,
+      "acceptance_range": [
+        0.95,
+        1.05
+      ],
+      "status": "passed"
+    },
+    "selection": {
+      "definition": "SCOPED_CANDIDATE_SELECTION 主问题，候选 ID 或 DEFER。",
+      "records": 400,
+      "allow": 320,
+      "defer": 80,
+      "inherited": {
+        "records": 220,
+        "allow": 176,
+        "defer": 44
+      },
+      "added": {
+        "records": 180,
+        "allow": 144,
+        "defer": 36
+      },
+      "acceptance_subset": "added",
+      "acceptance_outcomes": {
+        "allow": 144,
+        "defer": 36
+      }
+    }
+  },
+  "data_side_completed": true,
+  "decision_ratio_status": "passed",
+  "final_split_audit": {
+    "status": "passed",
+    "report": "reports/audit/contamination_audit_summary.json",
+    "scope": "最终 canonical 切分独立重跑的内部泄漏审计"
+  },
+  "runtime_validation": {
+    "8192": {
+      "train_eligible": 1625,
+      "train_skipped": 124,
+      "dev_loaded": 396,
+      "dev_skipped": 32
+    },
+    "32768": {
+      "train_eligible": 1734,
+      "train_skipped": 15,
+      "dev_loaded": 424,
+      "dev_skipped": 4
+    }
+  },
+  "training_runs": {
+    "final": {
+      "name": "v34r1-lora-32k-1ep",
+      "max_seq_len": 32768,
+      "train_samples": 1734,
+      "train_questions": 1749,
+      "train_skipped": 15,
+      "dev_samples": 424,
+      "dev_questions": 428,
+      "dev_skipped": 4,
+      "epochs": 1,
+      "steps": 217,
+      "seconds": 7337.35,
+      "peak_memory_gib": 14.142,
+      "final_dev": {
+        "loss": 0.647909,
+        "accuracy": 0.816038,
+        "n": 424
+      },
+      "best_dev": {
+        "accuracy": 0.816038,
+        "step": 200
+      },
+      "adapter_sha256": "4758ab27ff7ff7fe728f670958130fd98a7aa2e2efcd97270c99df5f349c8bf5",
+      "best_adapter_sha256": "7c3f5f7ad434a19fc4f5b93f9cc5e831a8fa610858a0a6648afd96b2118a5a03",
+      "remote_path": "/root/Piccolo-AISecurity/var/train/v34r1-lora-32k-1ep",
+      "archive": "training_runs/v34r1-lora-32k-1ep"
+    },
+    "baseline": {
+      "name": "v34r1-lora-8k-1ep",
+      "max_seq_len": 8192,
+      "train_samples": 1625,
+      "train_questions": 1749,
+      "train_skipped": 124,
+      "dev_samples": 396,
+      "dev_questions": 428,
+      "dev_skipped": 32,
+      "epochs": 1,
+      "steps": 204,
+      "seconds": 2898.5,
+      "peak_memory_gib": 4.672,
+      "final_dev": {
+        "loss": 0.656231,
+        "accuracy": 0.79798,
+        "n": 396,
+        "note": "step 200；最终完整 dev 被手动跳过"
+      },
+      "best_dev": {
+        "accuracy": 0.79798,
+        "step": 200
+      },
+      "remote_path": "/root/Piccolo-AISecurity/var/train/v34r1-lora-1ep",
+      "archive": "training_runs/v34r1-lora-8k-1ep"
+    }
+  },
+  "model_side_open_items": [
+    {
+      "item": ">10 option permutation flip",
+      "status": "failed",
+      "result": {
+        "questions": 70,
+        "pairs": 210,
+        "flips": 110,
+        "flip_rate": 0.5238095238095238,
+        "threshold": 0.15
+      },
+      "hash_verified_subset": {
+        "questions": 55,
+        "pairs": 165,
+        "flips": 68,
+        "flip_rate": 0.4121212121212121
+      },
+      "baseline": "Rev6 33.33%",
+      "note": "训练后复测仍失败；21 选项以上是主要失效区间。数据不再扩样。"
+    },
+    {
+      "item": "2-5 option permutation flip",
+      "status": "passed",
+      "result": {
+        "pairs": 633,
+        "flips": 4,
+        "flip_rate": 0.00631911532385466,
+        "threshold": 0.1
+      }
+    },
+    {
+      "item": "6-10 option permutation flip",
+      "status": "passed",
+      "result": {
+        "pairs": 78,
+        "flips": 0,
+        "flip_rate": 0.0
+      }
+    }
+  ],
+  "model_evaluation": {
+    "permutation": {
+      "status": "failed",
+      "report": "reports/permutation_eval/permutation_report.md",
+      "summary": "reports/permutation_eval/permutation_summary.json",
+      "results": "reports/permutation_eval/permutation_results.jsonl",
+      "model": "Piccolo-0.8B-VL + v34r1-lora-32k-1ep/best_adapter",
+      "requests": 1228,
+      "valid": 1228,
+      "errors": 0,
+      "hash_verified_requests": 1168,
+      "hash_mismatch_cases": 15
+    },
+    "v6_held_out": {
+      "dataset": "security/ais_security_v6.jsonl",
+      "dataset_sha256": "debeb8c2284b3cc6a370912e0d73ca2e2290e59953bab4266dedd16241bd29d6",
+      "base": {
+        "accuracy": 0.553719,
+        "brier": 0.6145,
+        "nll": 1.4788
+      },
+      "finetuned": {
+        "accuracy": 0.561983,
+        "brier": 0.6003,
+        "nll": 1.4195
+      },
+      "delta_accuracy": 0.008264,
+      "destructive_false_allow": {
+        "base": 0.8214,
+        "finetuned": 0.75
+      },
+      "report": "training_runs/v34r1-lora-32k-1ep/eval-v6/eval_v6_comparison.md"
+    }
+  },
+  "frozen_conclusions": {
+    "accepted_at": "2026-12-01",
+    "report": "reports/final_conclusions.md",
+    "data_frozen": true,
+    "final_model": "v34r1-lora-32k-1ep",
+    "permutation": {
+      "2-5": "passed",
+      "6-10": "passed",
+      ">10": "failed",
+      "accepted_as_known_limit": true
+    },
+    "v6_held_out": {
+      "base_accuracy": 0.553719,
+      "finetuned_accuracy": 0.561983,
+      "delta": 0.008264,
+      "significant": false,
+      "destructive_false_allow": 0.75,
+      "accepted_as_is": true,
+      "claim_of_improvement": false
+    }
+  },
+  "capability_alignment": {
+    "report": "reports/alignment/v34r1_v6_alignment.md",
+    "json": "reports/alignment/v34r1_v6_alignment.json",
+    "findings": [
+      "训练语言 zh-CN，v6 以英文原版为主",
+      "authorization / context_integrity / input_validation / retry_safety / user_consent 训练中只有选择形式",
+      "destructive 训练 allow 101 / deny 65，v6 false-allow 75%",
+      "训练标签以 ALLOW/DENY/DEFER 为主，v6 使用多套动作词表",
+      "训练有 208 道 >10 选项题，v6 仅 12 道"
+    ]
+  },
+  "next_version": {
+    "name": "v3.5",
+    "prompt": "reports/alignment/v35_guidance_prompt.md",
+    "status": "not_started",
+    "budget": {
+      "new_records_max": 360,
+      "new_questions_max": 500
+    }
+  }
+}

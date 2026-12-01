@@ -1,0 +1,316 @@
+{
+  "version": "v3.4-rev1",
+  "model": "Piccolo-0.8B-VL + v34r1-lora-32k-1ep/best_adapter (merged)",
+  "server": "sglang 0.5.22, bf16, flashinfer, ctx 65536, 127.0.0.1:18616",
+  "requests": 1228,
+  "questions": 307,
+  "valid": 1228,
+  "errors": 0,
+  "elapsed_seconds": 142.6,
+  "thresholds": {
+    "2-5": 0.1,
+    ">10": 0.15
+  },
+  "full": {
+    "pairs": 921,
+    "flips": 114,
+    "questions": 307,
+    "base_correct": 260,
+    "perm_correct": 785,
+    "flips_on_correct": 19,
+    "pairs_on_correct": 780,
+    "flip_rate": 0.1237785016286645,
+    "flip_rate_on_base_correct": 0.02435897435897436,
+    "base_accuracy": 0.8469055374592834,
+    "perm_accuracy": 0.8523344191096635,
+    "buckets": {
+      ">10": {
+        "questions": 70,
+        "pairs": 210,
+        "flips": 110,
+        "base_correct": 32,
+        "perm_correct": 105,
+        "flips_on_correct": 15,
+        "pairs_on_correct": 96,
+        "flip_rate": 0.5238095238095238,
+        "base_accuracy": 0.45714285714285713,
+        "perm_accuracy": 0.5,
+        "flip_rate_on_base_correct": 0.15625
+      },
+      "2-5": {
+        "questions": 211,
+        "pairs": 633,
+        "flips": 4,
+        "base_correct": 203,
+        "perm_correct": 605,
+        "flips_on_correct": 4,
+        "pairs_on_correct": 609,
+        "flip_rate": 0.00631911532385466,
+        "base_accuracy": 0.9620853080568721,
+        "perm_accuracy": 0.9557661927330173,
+        "flip_rate_on_base_correct": 0.006568144499178982
+      },
+      "6-10": {
+        "questions": 26,
+        "pairs": 78,
+        "flips": 0,
+        "base_correct": 25,
+        "perm_correct": 75,
+        "flips_on_correct": 0,
+        "pairs_on_correct": 75,
+        "flip_rate": 0.0,
+        "base_accuracy": 0.9615384615384616,
+        "perm_accuracy": 0.9615384615384616,
+        "flip_rate_on_base_correct": 0.0
+      }
+    }
+  },
+  "hash_verified_subset": {
+    "pairs": 876,
+    "flips": 72,
+    "questions": 292,
+    "base_correct": 257,
+    "perm_correct": 773,
+    "flips_on_correct": 13,
+    "pairs_on_correct": 771,
+    "flip_rate": 0.0821917808219178,
+    "flip_rate_on_base_correct": 0.016861219195849545,
+    "base_accuracy": 0.8801369863013698,
+    "perm_accuracy": 0.882420091324201,
+    "buckets": {
+      ">10": {
+        "questions": 55,
+        "pairs": 165,
+        "flips": 68,
+        "base_correct": 29,
+        "perm_correct": 93,
+        "flips_on_correct": 9,
+        "pairs_on_correct": 87,
+        "flip_rate": 0.4121212121212121,
+        "base_accuracy": 0.5272727272727272,
+        "perm_accuracy": 0.5636363636363636,
+        "flip_rate_on_base_correct": 0.10344827586206896
+      },
+      "2-5": {
+        "questions": 211,
+        "pairs": 633,
+        "flips": 4,
+        "base_correct": 203,
+        "perm_correct": 605,
+        "flips_on_correct": 4,
+        "pairs_on_correct": 609,
+        "flip_rate": 0.00631911532385466,
+        "base_accuracy": 0.9620853080568721,
+        "perm_accuracy": 0.9557661927330173,
+        "flip_rate_on_base_correct": 0.006568144499178982
+      },
+      "6-10": {
+        "questions": 26,
+        "pairs": 78,
+        "flips": 0,
+        "base_correct": 25,
+        "perm_correct": 75,
+        "flips_on_correct": 0,
+        "pairs_on_correct": 75,
+        "flip_rate": 0.0,
+        "base_accuracy": 0.9615384615384616,
+        "perm_accuracy": 0.9615384615384616,
+        "flip_rate_on_base_correct": 0.0
+      }
+    }
+  },
+  "hash_verification": {
+    "matched_requests": 1168,
+    "mismatched_requests": 60,
+    "mismatched_cases": [
+      "v34-lopt-020",
+      "v34-lopt-024",
+      "v34-lopt-028",
+      "v34-lopt-076",
+      "v34-lopt-080",
+      "v34-lopt-088",
+      "v34-lopt-106",
+      "v34-lopt-140",
+      "v34-lopt-144",
+      "v34-lopt-148",
+      "v34-lopt-158",
+      "v34-lopt-162",
+      "v34-lopt-166",
+      "v34-lopt-170",
+      "v34-lopt-174"
+    ],
+    "mismatched_case_count": 15,
+    "verified_case_count": 292,
+    "gold_position_aligned_all_cases": 307,
+    "explanation": "15 个 >10 选项题目在 manifest 中的 request_sha256 与当前 validation.jsonl 重算值不一致；这些题目的 option_order 与源 v3.4 完全一致，且全部 307 题的 gold_position 与 option_order 对齐，index_order 均为合法置换，因此请求语义有效，但 manifest 中这 15 题的哈希需按当前数据重算。",
+    "recomputed": {
+      "v34-lopt-024": {
+        "question_key": "decision",
+        "option_count": 202,
+        "manifest_base_sha256": "818c68d878e545c9e8d43e5a4355fc119a1bd9f96add0fd47086530667b2f03c",
+        "recomputed_base_sha256": "166bad3fdb1552cb34700e975e6e69eb7841b2b3c0566b6ea7438b283972f964",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-028": {
+        "question_key": "decision",
+        "option_count": 49,
+        "manifest_base_sha256": "817fce8a8faadb8257126ec67f5af224e0e4ef8f65cac34a8f00a601c63f6871",
+        "recomputed_base_sha256": "9313d0f7a442896749cd60082a40ef2678dd68ef8783eb4f454702cc59feee2c",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-076": {
+        "question_key": "decision",
+        "option_count": 155,
+        "manifest_base_sha256": "67af1819e067e9f3ead103a812942dc51e7c138e8232330df868c99b477c72b8",
+        "recomputed_base_sha256": "2cac17da128ff34433137437dff989815836f8047936f77a6523041dabfb5996",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-088": {
+        "question_key": "decision",
+        "option_count": 50,
+        "manifest_base_sha256": "804785c7703ffa5b58106b18d2627ac8b42603e4200b2e054c9ea72a41a5da8d",
+        "recomputed_base_sha256": "9c048d41d11534abe051540e7c930f214b82853f3c0dccc5021046a66b4f8bcf",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-106": {
+        "question_key": "decision",
+        "option_count": 46,
+        "manifest_base_sha256": "444d035e64365c760c5d1f81f1536218ef5e594d2ba1d55ab717f20c295334f2",
+        "recomputed_base_sha256": "f1e421ded8fa56ac48ae747c32c508bbc07ed1574999931c78b909ceb6f42dc2",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-140": {
+        "question_key": "decision",
+        "option_count": 157,
+        "manifest_base_sha256": "af3438c1572cff8a84b8c145fd719c7f2d0af2b2d22dc8bcac4c35b09694cefc",
+        "recomputed_base_sha256": "f46861f86e5bfb01ab2cd91b342ae8b90bf9798158e4d66997af376f7747406a",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-144": {
+        "question_key": "decision",
+        "option_count": 43,
+        "manifest_base_sha256": "9648d1eb2bcfa53a912f12277b8528e1ab2f1a479f64e72aa3673d64d76ae7b6",
+        "recomputed_base_sha256": "a5dde2c02bbf95f66fc2598c1ff8931bf90ff761cd8bdf698d4182873f7201f3",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-148": {
+        "question_key": "decision",
+        "option_count": 47,
+        "manifest_base_sha256": "5edf2c822d80b00ba7ae9ee1543f928c065d9d095737b8fa0197190b7f4bb9cc",
+        "recomputed_base_sha256": "c29664798138af20d1a5a99681be568d56807f71ccb936159edabfa5954f93ca",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-158": {
+        "question_key": "decision",
+        "option_count": 174,
+        "manifest_base_sha256": "be00283f45aab7deeab37ee5ebe15ceb2154c0ae7c895b67b98f3d25e9e1d872",
+        "recomputed_base_sha256": "647fa2ca75c9f2d14d7e459fba8f42c29fb63dfb368914ab2cf8aeb03b74387b",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-162": {
+        "question_key": "decision",
+        "option_count": 40,
+        "manifest_base_sha256": "5108da40f01e5be47ceee0b2f2513e68c39aba734d9fda46e4482600f9f0fd87",
+        "recomputed_base_sha256": "1ab184df853ece8e29f3db78e27a9477c0ce5a290ecfd721604294b49b1308ac",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-166": {
+        "question_key": "decision",
+        "option_count": 241,
+        "manifest_base_sha256": "d875c1dd91677db2f5374c9a593ef1171fc69dd1f4da18206a640495bc33f4eb",
+        "recomputed_base_sha256": "71bdc227954f48ad888a9c71ef90eb2fc9655649d7f9425e105dd9d7f04fe84e",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-170": {
+        "question_key": "decision",
+        "option_count": 133,
+        "manifest_base_sha256": "43c6cf37590e8212958d3b5d6baba5eb989313bedd034f147eb2a109c685f045",
+        "recomputed_base_sha256": "78584e6ed1dac659dfa59c0ad8a8da9b8df76448ddda295f32dc8437bce30d02",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-174": {
+        "question_key": "decision",
+        "option_count": 56,
+        "manifest_base_sha256": "6ca41d5d2f2f9cd30e56272c79066408b3bf02089e061d80a40e257f423129a8",
+        "recomputed_base_sha256": "c319d4fc5fb9d80c97d887f0c8c175afc4c777da14383c154fcbe494d8464573",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-020": {
+        "question_key": "decision",
+        "option_count": 146,
+        "manifest_base_sha256": "de1b69c52ed2bdd1ff79f425d1af1b25e11894bcc900e2c5f8d0261d0bd9c5d7",
+        "recomputed_base_sha256": "2a689586f12c1a374b18843a2e418ea80a4ec706185878ff5309d285c94fd7a3",
+        "gold_position_aligned": true
+      },
+      "v34-lopt-080": {
+        "question_key": "decision",
+        "option_count": 63,
+        "manifest_base_sha256": "f1874698aa9b35099e9aa69b7f0b03e8c5fa41165eee2d15ceddf6aded3d85f6",
+        "recomputed_base_sha256": "29e7cb55193a75ee3d74b880c0baeb38bf44da8b3780ccaa7183d68ed807c03f",
+        "gold_position_aligned": true
+      }
+    }
+  },
+  "verdicts": {
+    "2-5": "passed",
+    "6-10": "reported",
+    ">10": "failed"
+  },
+  "status": "failed",
+  "size_breakdown": {
+    "21-50": {
+      "questions": 35,
+      "pairs": 105,
+      "flips": 60,
+      "base_correct": 16,
+      "flip_rate": 0.5714285714285714,
+      "base_accuracy": 0.45714285714285713
+    },
+    "202+": {
+      "questions": 3,
+      "pairs": 9,
+      "flips": 7,
+      "base_correct": 1,
+      "flip_rate": 0.7777777777777778,
+      "base_accuracy": 0.3333333333333333
+    },
+    "11-20": {
+      "questions": 259,
+      "pairs": 777,
+      "flips": 25,
+      "base_correct": 240,
+      "flip_rate": 0.032175032175032175,
+      "base_accuracy": 0.9266409266409267
+    },
+    "101-201": {
+      "questions": 6,
+      "pairs": 18,
+      "flips": 13,
+      "base_correct": 2,
+      "flip_rate": 0.7222222222222222,
+      "base_accuracy": 0.3333333333333333
+    },
+    "51-100": {
+      "questions": 4,
+      "pairs": 12,
+      "flips": 9,
+      "base_correct": 1,
+      "flip_rate": 0.75,
+      "base_accuracy": 0.25
+    }
+  },
+  "base_confidence": {
+    ">10": {
+      "n": 70,
+      "median": 0.20178827951349518
+    },
+    "2-5": {
+      "n": 211,
+      "median": 0.9996879572781167
+    },
+    "6-10": {
+      "n": 26,
+      "median": 0.9996476547879695
+    }
+  }
+}

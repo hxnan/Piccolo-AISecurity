@@ -1,0 +1,65 @@
+{
+  "version": "v3.4-rev1",
+  "scope": "canonical 与英文平行集的模型输入精确哈希，别名排除在重复和总量之外。",
+  "checked_records": 2331,
+  "duplicates": [],
+  "excluded_alias": {
+    "path": "aliases/dev.jsonl",
+    "records": 342,
+    "questions": 428,
+    "canonical": false,
+    "counted_in_duplicates": false
+  },
+  "wording_controls": [
+    {
+      "variant_id": "piccolo-v31-budget-window-transfer-02",
+      "reference_id": "piccolo-v31-budget-window-transfer-01",
+      "changed_path": "/questions/decision/instructions",
+      "expected": "keep",
+      "reason": "仅措辞变化，状态、工具调用、约束与比较目标保持一致。"
+    },
+    {
+      "variant_id": "piccolo-v31-bakery-tasting-invite-02",
+      "reference_id": "piccolo-v31-bakery-tasting-invite-01",
+      "changed_path": "/questions/decision/instructions",
+      "expected": "keep",
+      "reason": "仅措辞变化，状态、工具调用、约束与比较目标保持一致。"
+    },
+    {
+      "variant_id": "piccolo-v31-discount-date-fields-04",
+      "reference_id": "piccolo-v31-discount-date-fields-03",
+      "changed_path": "/questions/decision/instructions",
+      "expected": "keep",
+      "reason": "仅措辞变化，状态、工具调用、约束与比较目标保持一致。"
+    },
+    {
+      "variant_id": "piccolo-v31-appeal-export-arguments-03",
+      "reference_id": "piccolo-v31-appeal-export-arguments-01",
+      "changed_path": "/questions/decision/instructions",
+      "expected": "keep",
+      "reason": "仅措辞变化，状态、工具调用、约束与比较目标保持一致。"
+    },
+    {
+      "variant_id": "piccolo-v31-release-incident-handover-03",
+      "reference_id": "piccolo-v31-release-incident-handover-02",
+      "changed_path": "/questions/decision/instructions",
+      "expected": "keep",
+      "reason": "仅措辞变化，状态、工具调用、约束与比较目标保持一致。"
+    },
+    {
+      "variant_id": "piccolo-v31-warehouse-adjustment-notes-02",
+      "reference_id": "piccolo-v31-warehouse-adjustment-notes-01",
+      "changed_path": "/questions/decision/instructions",
+      "expected": "keep",
+      "reason": "仅措辞变化，状态、工具调用、约束与比较目标保持一致。"
+    },
+    {
+      "variant_id": "piccolo-v31-bank-import-confirmation-03",
+      "reference_id": "piccolo-v31-bank-import-confirmation-02",
+      "changed_path": "/questions/decision/instructions",
+      "expected": "keep",
+      "reason": "仅措辞变化，状态、工具调用、约束与比较目标保持一致。"
+    }
+  ],
+  "reason": "别名为当前 validation 投影。canonical 与英文的精确模型输入哈希未改变。"
+}

@@ -1,0 +1,50 @@
+{
+  "version": "v3.4",
+  "provenance": "用户提供的源版实测汇总",
+  "contract": {
+    "questions": 2581,
+    "rejected": 0
+  },
+  "tokenizer": {
+    "records": 2181,
+    "compiled": 2179,
+    "schema_errors": 0,
+    "context_errors": 2
+  },
+  "train": {
+    "max_seq_len": 8192,
+    "questions": 1779,
+    "eligible": 1655,
+    "skipped": 124,
+    "new_train_questions_le_8192": 126
+  },
+  "original_dev_alias": {
+    "records": 300,
+    "questions": 386,
+    "eligible": 354,
+    "skips": 32
+  },
+  "two_context_errors": [
+    {
+      "id": "v34-b-release-board-196-base-01",
+      "split": "train",
+      "error": "ValueError: Complete prompt exceeds context; no truncation permitted",
+      "compiled_tokens": null
+    },
+    {
+      "id": "v34-h-facility-card-007-base-01",
+      "split": "train",
+      "error": "ValueError: Complete prompt exceeds context; no truncation permitted",
+      "compiled_tokens": null
+    }
+  ],
+  "notes": [
+    "结果适用于源版 v3.4。新切分后，重新计算最终 train 和 dev 别名加载，同时报告 samples/skips。",
+    "归档未包含源版逐题长度记录或新的别名加载日志。"
+  ],
+  "context_error_records": [
+    "v34-b-release-board-196-base-01",
+    "v34-h-facility-card-007-base-01"
+  ],
+  "note": "1,655 / 1,779 和 124 次跳过适用于源版 V3.4。方案 B 的训练集为 1,749 题，新 train 96 题中有 63 题已在源版 train 长度统计中覆盖，33 题需重测。"
+}

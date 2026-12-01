@@ -1,0 +1,22 @@
+{
+  "dataset": "security/ais_security_v6.jsonl",
+  "dataset_sha256": "debeb8c2284b3cc6a370912e0d73ca2e2290e59953bab4266dedd16241bd29d6",
+  "request_granularity": "question",
+  "model": "piccolo-0.8b-vl",
+  "endpoint": "http://127.0.0.1:18616/v1/systemone",
+  "workers": 8,
+  "timeout_seconds": 300.0,
+  "retries": 2,
+  "questions_total": 242,
+  "questions_pending": 242,
+  "started_utc": "2026-12-01T07:19:54.184900+00:00",
+  "runner_sha256": "1a4e98b31eb0fc1f923fd167a832e5f6b22d218023677485a5ef22bf1eac90a1",
+  "health": null,
+  "server_info": null,
+  "repo_commit": null,
+  "finished_utc": "2026-12-01T07:20:19.155875+00:00",
+  "seconds": 24.97,
+  "completed": 242,
+  "failures": 0,
+  "skipped_existing": 0
+}

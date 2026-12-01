@@ -1,0 +1,17 @@
+{
+  "version": "v3.4-rev1",
+  "prior_v3_3_rev7": {
+    "flip_2_to_5": 0.04107424960505529,
+    "flip_over_10": 0.3333333333333333,
+    "over_10_status": "failed"
+  },
+  "current": {
+    "status": "not_run",
+    "base_questions": 307,
+    "variations": 921,
+    "thresholds": {
+      "two_to_five": 0.1,
+      "over_ten": 0.15
+    }
+  }
+}

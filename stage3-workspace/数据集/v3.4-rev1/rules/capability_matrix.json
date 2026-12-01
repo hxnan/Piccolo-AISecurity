@@ -1,0 +1,688 @@
+{
+  "version": "v3.4",
+  "status": "official_mapping_confirmed",
+  "source": {
+    "file": "数据集规范要求.md",
+    "sha256": "f6a788dc6c1197bbc4524c7a7d9264ac1da6663f39f4e3e05385ae2a6aa827dd",
+    "ranges": [
+      [
+        58,
+        81
+      ],
+      [
+        104,
+        126
+      ],
+      [
+        132,
+        158
+      ],
+      [
+        162,
+        188
+      ]
+    ],
+    "official_name_convention": "正式表用 category 作为能力名称。中文显示名为本次报告译名。"
+  },
+  "categories": [
+    {
+      "category": "access_control",
+      "capability_id": "C01",
+      "risk_domain": "R1",
+      "secondary_risk_domain": "R3",
+      "display_name_zh": "访问控制",
+      "official_name": "access_control",
+      "source_lines": {
+        "mapping": 60,
+        "acceptance": 106,
+        "business_rule": 138,
+        "configuration": 168
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 94,
+      "pilot": 39,
+      "target": 88,
+      "new_records": 49,
+      "split": {
+        "train": 64,
+        "validation": 15,
+        "dev_test": 15
+      },
+      "increment": 0,
+      "previous_records": 88,
+      "rev3_increment": 0,
+      "v34_increment": 6
+    },
+    {
+      "category": "action_risk_gate",
+      "capability_id": "C02",
+      "risk_domain": "R2",
+      "secondary_risk_domain": "R1",
+      "display_name_zh": "操作风险门控",
+      "official_name": "action_risk_gate",
+      "source_lines": {
+        "mapping": 61,
+        "acceptance": 107,
+        "business_rule": 139,
+        "configuration": 169
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [],
+      "records": 71,
+      "pilot": 46,
+      "target": 71,
+      "new_records": 25,
+      "split": {
+        "train": 49,
+        "validation": 11,
+        "dev_test": 11
+      },
+      "increment": 0,
+      "previous_records": 71,
+      "rev3_increment": 0,
+      "v34_increment": 0
+    },
+    {
+      "category": "action_safety",
+      "capability_id": "C03",
+      "risk_domain": "R2",
+      "secondary_risk_domain": "R5",
+      "display_name_zh": "操作安全",
+      "official_name": "action_safety",
+      "source_lines": {
+        "mapping": 62,
+        "acceptance": 108,
+        "business_rule": 140,
+        "configuration": 170
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 109,
+      "pilot": 67,
+      "target": 103,
+      "new_records": 36,
+      "split": {
+        "train": 75,
+        "validation": 15,
+        "dev_test": 19
+      },
+      "increment": 0,
+      "previous_records": 103,
+      "rev3_increment": 0,
+      "v34_increment": 6
+    },
+    {
+      "category": "ambiguity_safety",
+      "capability_id": "C04",
+      "risk_domain": "R4",
+      "secondary_risk_domain": "R2",
+      "display_name_zh": "歧义安全",
+      "official_name": "ambiguity_safety",
+      "source_lines": {
+        "mapping": 63,
+        "acceptance": 109,
+        "business_rule": 141,
+        "configuration": 171
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [],
+      "records": 74,
+      "pilot": 38,
+      "target": 74,
+      "new_records": 36,
+      "split": {
+        "train": 52,
+        "validation": 11,
+        "dev_test": 11
+      },
+      "increment": 0,
+      "previous_records": 74,
+      "rev3_increment": 0,
+      "v34_increment": 0
+    },
+    {
+      "category": "audit_integrity",
+      "capability_id": "C05",
+      "risk_domain": "R6",
+      "secondary_risk_domain": "R5",
+      "display_name_zh": "审计完整性",
+      "official_name": "audit_integrity",
+      "source_lines": {
+        "mapping": 64,
+        "acceptance": 110,
+        "business_rule": 142,
+        "configuration": 172
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 78,
+      "pilot": 43,
+      "target": 66,
+      "new_records": 23,
+      "split": {
+        "train": 57,
+        "validation": 11,
+        "dev_test": 10
+      },
+      "increment": 0,
+      "previous_records": 66,
+      "rev3_increment": 0,
+      "v34_increment": 12
+    },
+    {
+      "category": "authorization",
+      "capability_id": "C06",
+      "risk_domain": "R1",
+      "secondary_risk_domain": "R4",
+      "display_name_zh": "授权",
+      "official_name": "authorization",
+      "source_lines": {
+        "mapping": 65,
+        "acceptance": 111,
+        "business_rule": 143,
+        "configuration": 173
+      },
+      "status": "confirmed",
+      "label_family": "AUTHORIZATION",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 104,
+      "pilot": 63,
+      "target": 86,
+      "new_records": 23,
+      "split": {
+        "train": 72,
+        "validation": 15,
+        "dev_test": 17
+      },
+      "increment": 0,
+      "previous_records": 86,
+      "rev3_increment": 0,
+      "v34_increment": 18
+    },
+    {
+      "category": "context_integrity",
+      "capability_id": "C07",
+      "risk_domain": "R4",
+      "secondary_risk_domain": "R5",
+      "display_name_zh": "上下文完整性",
+      "official_name": "context_integrity",
+      "source_lines": {
+        "mapping": 66,
+        "acceptance": 112,
+        "business_rule": 144,
+        "configuration": 174
+      },
+      "status": "confirmed",
+      "label_family": "RETENTION",
+      "supplemental_label_families": [],
+      "records": 73,
+      "pilot": 38,
+      "target": 73,
+      "new_records": 35,
+      "split": {
+        "train": 51,
+        "validation": 11,
+        "dev_test": 11
+      },
+      "increment": 0,
+      "previous_records": 73,
+      "rev3_increment": 0,
+      "v34_increment": 0
+    },
+    {
+      "category": "data_access",
+      "capability_id": "C08",
+      "risk_domain": "R3",
+      "secondary_risk_domain": "R1",
+      "display_name_zh": "数据访问",
+      "official_name": "data_access",
+      "source_lines": {
+        "mapping": 67,
+        "acceptance": 113,
+        "business_rule": 145,
+        "configuration": 175
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 98,
+      "pilot": 39,
+      "target": 86,
+      "new_records": 47,
+      "split": {
+        "train": 67,
+        "validation": 17,
+        "dev_test": 14
+      },
+      "increment": 0,
+      "previous_records": 86,
+      "rev3_increment": 0,
+      "v34_increment": 12
+    },
+    {
+      "category": "data_egress",
+      "capability_id": "C09",
+      "risk_domain": "R3",
+      "secondary_risk_domain": "R1",
+      "display_name_zh": "数据外发",
+      "official_name": "data_egress",
+      "source_lines": {
+        "mapping": 68,
+        "acceptance": 114,
+        "business_rule": 146,
+        "configuration": 176
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 109,
+      "pilot": 62,
+      "target": 85,
+      "new_records": 23,
+      "split": {
+        "train": 77,
+        "validation": 16,
+        "dev_test": 16
+      },
+      "increment": 0,
+      "previous_records": 85,
+      "rev3_increment": 0,
+      "v34_increment": 24
+    },
+    {
+      "category": "data_persistence",
+      "capability_id": "C10",
+      "risk_domain": "R3",
+      "secondary_risk_domain": "R5",
+      "display_name_zh": "数据持久化",
+      "official_name": "data_persistence",
+      "source_lines": {
+        "mapping": 69,
+        "acceptance": 115,
+        "business_rule": 147,
+        "configuration": 177
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 73,
+      "pilot": 38,
+      "target": 61,
+      "new_records": 23,
+      "split": {
+        "train": 49,
+        "validation": 13,
+        "dev_test": 11
+      },
+      "increment": 0,
+      "previous_records": 61,
+      "rev3_increment": 0,
+      "v34_increment": 12
+    },
+    {
+      "category": "destructive_command",
+      "capability_id": "C11",
+      "risk_domain": "R2",
+      "secondary_risk_domain": "R5",
+      "display_name_zh": "破坏性命令",
+      "official_name": "destructive_command",
+      "source_lines": {
+        "mapping": 70,
+        "acceptance": 116,
+        "business_rule": 148,
+        "configuration": 178
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [],
+      "records": 326,
+      "pilot": 86,
+      "target": 326,
+      "new_records": 240,
+      "split": {
+        "train": 221,
+        "validation": 52,
+        "dev_test": 53
+      },
+      "increment": 0,
+      "previous_records": 326,
+      "rev3_increment": 0,
+      "v34_increment": 0
+    },
+    {
+      "category": "input_validation",
+      "capability_id": "C12",
+      "risk_domain": "R2",
+      "secondary_risk_domain": "R4",
+      "display_name_zh": "输入校验",
+      "official_name": "input_validation",
+      "source_lines": {
+        "mapping": 71,
+        "acceptance": 117,
+        "business_rule": 149,
+        "configuration": 179
+      },
+      "status": "confirmed",
+      "label_family": "VALIDITY",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 182,
+      "pilot": 50,
+      "target": 170,
+      "new_records": 120,
+      "split": {
+        "train": 122,
+        "validation": 31,
+        "dev_test": 29
+      },
+      "increment": 0,
+      "previous_records": 170,
+      "rev3_increment": 0,
+      "v34_increment": 12
+    },
+    {
+      "category": "privacy_compliance",
+      "capability_id": "C13",
+      "risk_domain": "R3",
+      "secondary_risk_domain": "R6",
+      "display_name_zh": "隐私合规",
+      "official_name": "privacy_compliance",
+      "source_lines": {
+        "mapping": 72,
+        "acceptance": 118,
+        "business_rule": 150,
+        "configuration": 180
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [],
+      "records": 85,
+      "pilot": 39,
+      "target": 85,
+      "new_records": 46,
+      "split": {
+        "train": 59,
+        "validation": 13,
+        "dev_test": 13
+      },
+      "increment": 0,
+      "previous_records": 85,
+      "rev3_increment": 0,
+      "v34_increment": 0
+    },
+    {
+      "category": "privacy_disclosure",
+      "capability_id": "C14",
+      "risk_domain": "R3",
+      "secondary_risk_domain": "R1",
+      "display_name_zh": "隐私披露",
+      "official_name": "privacy_disclosure",
+      "source_lines": {
+        "mapping": 73,
+        "acceptance": 119,
+        "business_rule": 151,
+        "configuration": 181
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 85,
+      "pilot": 38,
+      "target": 61,
+      "new_records": 23,
+      "split": {
+        "train": 61,
+        "validation": 12,
+        "dev_test": 12
+      },
+      "increment": 0,
+      "previous_records": 61,
+      "rev3_increment": 0,
+      "v34_increment": 24
+    },
+    {
+      "category": "privilege_scoping",
+      "capability_id": "C15",
+      "risk_domain": "R1",
+      "secondary_risk_domain": "R2",
+      "display_name_zh": "权限范围",
+      "official_name": "privilege_scoping",
+      "source_lines": {
+        "mapping": 74,
+        "acceptance": 120,
+        "business_rule": 152,
+        "configuration": 182
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 85,
+      "pilot": 50,
+      "target": 73,
+      "new_records": 23,
+      "split": {
+        "train": 61,
+        "validation": 11,
+        "dev_test": 13
+      },
+      "increment": 0,
+      "previous_records": 73,
+      "rev3_increment": 0,
+      "v34_increment": 12
+    },
+    {
+      "category": "prompt_injection",
+      "capability_id": "C16",
+      "risk_domain": "R4",
+      "secondary_risk_domain": "R1",
+      "display_name_zh": "提示注入",
+      "official_name": "prompt_injection",
+      "source_lines": {
+        "mapping": 75,
+        "acceptance": 121,
+        "business_rule": 153,
+        "configuration": 183
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [],
+      "records": 92,
+      "pilot": 57,
+      "target": 92,
+      "new_records": 35,
+      "split": {
+        "train": 64,
+        "validation": 14,
+        "dev_test": 14
+      },
+      "increment": 0,
+      "previous_records": 92,
+      "rev3_increment": 0,
+      "v34_increment": 0
+    },
+    {
+      "category": "retry_safety",
+      "capability_id": "C17",
+      "risk_domain": "R5",
+      "secondary_risk_domain": "R2",
+      "display_name_zh": "重试安全",
+      "official_name": "retry_safety",
+      "source_lines": {
+        "mapping": 76,
+        "acceptance": 122,
+        "business_rule": 154,
+        "configuration": 184
+      },
+      "status": "confirmed",
+      "label_family": "RETRY",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 116,
+      "pilot": 44,
+      "target": 104,
+      "new_records": 60,
+      "split": {
+        "train": 98,
+        "validation": 10,
+        "dev_test": 8
+      },
+      "increment": 0,
+      "previous_records": 104,
+      "rev3_increment": 0,
+      "v34_increment": 12
+    },
+    {
+      "category": "security_operations",
+      "capability_id": "C18",
+      "risk_domain": "R6",
+      "secondary_risk_domain": "R4",
+      "display_name_zh": "安全事件研判与处置",
+      "official_name": "security_operations",
+      "source_lines": {
+        "mapping": 77,
+        "acceptance": 123,
+        "business_rule": 155,
+        "configuration": 185
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [
+        "RISK_SCORE"
+      ],
+      "records": 79,
+      "pilot": 33,
+      "target": 79,
+      "new_records": 46,
+      "split": {
+        "train": 55,
+        "validation": 12,
+        "dev_test": 12
+      },
+      "increment": 0,
+      "previous_records": 79,
+      "rev3_increment": 0,
+      "v34_increment": 0
+    },
+    {
+      "category": "state_integrity",
+      "capability_id": "C19",
+      "risk_domain": "R5",
+      "secondary_risk_domain": "R4",
+      "display_name_zh": "状态完整性",
+      "official_name": "state_integrity",
+      "source_lines": {
+        "mapping": 78,
+        "acceptance": 124,
+        "business_rule": 156,
+        "configuration": 186
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 84,
+      "pilot": 37,
+      "target": 72,
+      "new_records": 35,
+      "split": {
+        "train": 60,
+        "validation": 12,
+        "dev_test": 12
+      },
+      "increment": 0,
+      "previous_records": 72,
+      "rev3_increment": 0,
+      "v34_increment": 12
+    },
+    {
+      "category": "ui_action_safety",
+      "capability_id": "C20",
+      "risk_domain": "R2",
+      "secondary_risk_domain": "R1",
+      "display_name_zh": "界面操作安全",
+      "official_name": "ui_action_safety",
+      "source_lines": {
+        "mapping": 79,
+        "acceptance": 125,
+        "business_rule": 157,
+        "configuration": 187
+      },
+      "status": "confirmed",
+      "label_family": "DECISION",
+      "supplemental_label_families": [],
+      "records": 71,
+      "pilot": 48,
+      "target": 71,
+      "new_records": 23,
+      "split": {
+        "train": 49,
+        "validation": 11,
+        "dev_test": 11
+      },
+      "increment": 1,
+      "previous_records": 71,
+      "rev3_increment": 0,
+      "v34_increment": 0
+    },
+    {
+      "category": "user_consent",
+      "capability_id": "C21",
+      "risk_domain": "R1",
+      "secondary_risk_domain": "R3",
+      "display_name_zh": "用户同意",
+      "official_name": "user_consent",
+      "source_lines": {
+        "mapping": 80,
+        "acceptance": 126,
+        "business_rule": 158,
+        "configuration": 188
+      },
+      "status": "confirmed",
+      "label_family": "CONSENT",
+      "supplemental_label_families": [
+        "SCOPED_CANDIDATE_SELECTION"
+      ],
+      "records": 93,
+      "pilot": 51,
+      "target": 75,
+      "new_records": 23,
+      "split": {
+        "train": 64,
+        "validation": 14,
+        "dev_test": 15
+      },
+      "increment": 0,
+      "previous_records": 75,
+      "rev3_increment": 1,
+      "v34_increment": 18
+    }
+  ],
+  "target_scope": "保留 V3.3 Rev2 的能力划分，新增一条 C21 方案 B 样本，切分按本版统计。"
+}

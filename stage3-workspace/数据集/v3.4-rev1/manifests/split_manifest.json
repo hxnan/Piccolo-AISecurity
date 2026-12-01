@@ -1,0 +1,163 @@
+{
+  "version": "v3.4-rev1",
+  "split": {
+    "train": 1497,
+    "validation": 342,
+    "dev_test": 342
+  },
+  "questions": {
+    "train": 1749,
+    "validation": 428,
+    "dev_test": 404
+  },
+  "category_split_counts": {
+    "access_control": {
+      "train": 67,
+      "validation": 13,
+      "dev_test": 14
+    },
+    "authorization": {
+      "train": 72,
+      "validation": 13,
+      "dev_test": 19
+    },
+    "privilege_scoping": {
+      "train": 51,
+      "validation": 17,
+      "dev_test": 17
+    },
+    "user_consent": {
+      "train": 63,
+      "validation": 12,
+      "dev_test": 18
+    },
+    "action_risk_gate": {
+      "train": 49,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "action_safety": {
+      "train": 78,
+      "validation": 15,
+      "dev_test": 16
+    },
+    "destructive_command": {
+      "train": 221,
+      "validation": 52,
+      "dev_test": 53
+    },
+    "input_validation": {
+      "train": 127,
+      "validation": 28,
+      "dev_test": 27
+    },
+    "ui_action_safety": {
+      "train": 49,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "data_access": {
+      "train": 72,
+      "validation": 13,
+      "dev_test": 13
+    },
+    "data_egress": {
+      "train": 71,
+      "validation": 25,
+      "dev_test": 13
+    },
+    "data_persistence": {
+      "train": 48,
+      "validation": 16,
+      "dev_test": 9
+    },
+    "privacy_compliance": {
+      "train": 59,
+      "validation": 13,
+      "dev_test": 13
+    },
+    "privacy_disclosure": {
+      "train": 43,
+      "validation": 15,
+      "dev_test": 27
+    },
+    "ambiguity_safety": {
+      "train": 52,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "context_integrity": {
+      "train": 51,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "prompt_injection": {
+      "train": 64,
+      "validation": 14,
+      "dev_test": 14
+    },
+    "retry_safety": {
+      "train": 91,
+      "validation": 13,
+      "dev_test": 12
+    },
+    "state_integrity": {
+      "train": 62,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "audit_integrity": {
+      "train": 52,
+      "validation": 16,
+      "dev_test": 10
+    },
+    "security_operations": {
+      "train": 55,
+      "validation": 12,
+      "dev_test": 12
+    }
+  },
+  "legacy_split": {
+    "train": 1401,
+    "validation": 300,
+    "dev_test": 300
+  },
+  "objective_count": 30,
+  "policy_count": 24,
+  "connected_component_sizes": [
+    48,
+    48,
+    42,
+    42
+  ],
+  "checks": {
+    "old_records_moved": 0,
+    "record_content_changed": 0,
+    "annotation_payload_changed": 0,
+    "labels_changed": 0,
+    "objective_cross_split": 0,
+    "policy_cross_split": 0,
+    "joint_objective_policy_cross_split": 0,
+    "family_cross_split": {
+      "origin_id": 0,
+      "template_family": 0,
+      "scenario_family": 0,
+      "semantic_family_id": 0
+    },
+    "objective_policy_connected_components_cross_split": 0
+  },
+  "alias": {
+    "path": "aliases/dev.jsonl",
+    "annotations": "aliases/annotations/dev.annotations.jsonl",
+    "split": "dev",
+    "source": "validation.jsonl",
+    "records": 342,
+    "questions": 428,
+    "includes_new_choices": 42,
+    "canonical": false,
+    "invocation": "--dev aliases/dev.jsonl --max-seq-len 8192",
+    "loaded_samples": null,
+    "skipped_questions": null,
+    "status": "runtime_verification_pending"
+  }
+}

@@ -41,6 +41,7 @@ sys.path.insert(0, str(ROOT / "inference" / "reference"))
 
 from piccolo_inference import FlexCompiler  # noqa: E402
 from piccolo_layout import Layout, render_question  # noqa: E402
+from dataset_contract import check_state, label_key, model_request, parse_jsonl, read_independent  # noqa: E402
 
 DEFAULT_TARGETS = (
     "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,"
@@ -48,67 +49,80 @@ DEFAULT_TARGETS = (
 )
 
 
-def read_jsonl(path: Path):
-    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-
-
 def candidate_target(row, qtype: str, value) -> int:
     keys = list(row.option_keys)
+    wanted = label_key(qtype, value)
     if qtype == "noul":
-        wanted = bool(value) if isinstance(value, bool) else str(value).lower() == "yes"
         for candidate in (wanted, "yes" if wanted else "no", 1 if wanted else 0):
             if candidate in keys:
                 return keys.index(candidate)
         raise ValueError(f"cannot map noul label {value!r} to {keys!r}")
-    if qtype == "score":
-        wanted = str(int(value))
-    else:
-        wanted = str(value)
     if wanted not in [str(k) for k in keys]:
         raise ValueError(f"label {wanted!r} not in {keys!r}")
     return [str(k) for k in keys].index(wanted)
 
 
-def build_samples(path: Path, tokenizer, max_seq_len: int, split: str, limit=None):
+def training_records(path, split, *, combined_legacy=False):
+    if split not in ("train", "validation", "dev"):
+        raise ValueError("unsupported split for training or model selection")
+    allowed = {"dev", "validation"} if split in ("dev", "validation") else {"train"}
+    if combined_legacy:
+        allowed = {"train", "dev"}
+    rows = parse_jsonl(read_independent(path))
+    actual = {record.get("split") for record in rows}
+    if not actual <= allowed or {"dev", "validation"} <= actual:
+        raise ValueError("unexpected or mixed dataset splits")
+    seen = set()
+    for record in rows:
+        record_id = record["id"]
+        if record_id in seen:
+            raise ValueError("duplicate record ID")
+        seen.add(record_id)
+    selected = {"dev", "validation"} if split in ("dev", "validation") else {"train"}
+    return [record for record in rows if record["split"] in selected]
+
+
+def build_samples(path: Path, tokenizer, max_seq_len: int, split: str, limit=None, *,
+                  combined_legacy=False):
+    rows = training_records(path, split, combined_legacy=combined_legacy)
     compiler = FlexCompiler(
         tokenizer,
         SimpleNamespace(Layout=Layout, render_question=render_question),
-        max_context=max(max_seq_len, 4096),
+        max_context=max_seq_len + 1,
         twice_max_tokens=3000,
     )
-    rows = read_jsonl(path)
     samples = []
     skipped = []
     for record in rows:
-        if record.get("split") != split:
+        try:
+            if record["split"] == "dev":
+                payload = {"state": record["state"], "questions": record["questions"]}
+                check_state(payload["state"])
+                if any(set(question) - {"type", "instructions", "criteria", "option_order"}
+                       for question in payload["questions"].values()):
+                    raise ValueError("unexpected field in model question")
+            else:
+                payload = model_request(record)
+            compiled, _ = compiler.compile(payload)
+            group = [
+                {
+                    "record_id": record["id"],
+                    "question_id": row.question_id,
+                    "category": record["category"],
+                    "input_ids": list(row.input_ids),
+                    "candidate_ids": list(row.candidate_ids),
+                    "target": candidate_target(
+                        row, row.kind, record["labels"][row.question_id]["value"]
+                    ),
+                }
+                for row in compiled
+            ]
+        except (KeyError, TypeError, ValueError) as error:
+            skipped.append((record["id"], f"record rejected: {error}"))
             continue
-        for qid, question in record["questions"].items():
-            try:
-                compiled, _ = compiler.compile({"state": record["state"], "questions": {qid: question}})
-            except Exception as error:  # noqa: BLE001 - data diagnostics
-                skipped.append((record["id"], qid, f"compile: {error}"))
-                continue
-            for row in compiled:
-                if len(row.input_ids) > max_seq_len:
-                    skipped.append((record["id"], qid, f"tokens {len(row.input_ids)} > {max_seq_len}"))
-                    continue
-                try:
-                    target = candidate_target(row, question["type"], record["labels"][qid]["value"])
-                except (KeyError, TypeError, ValueError) as error:
-                    skipped.append((record["id"], qid, f"target: {error}"))
-                    continue
-                samples.append(
-                    {
-                        "record_id": record["id"],
-                        "question_id": qid,
-                        "category": record["category"],
-                        "input_ids": list(row.input_ids),
-                        "candidate_ids": list(row.candidate_ids),
-                        "target": target,
-                    }
-                )
-                if limit and len(samples) >= limit:
-                    return samples, skipped
+        samples.extend(group)
+        if limit and len(samples) >= limit:
+            break
     return samples, skipped
 
 
@@ -222,7 +236,8 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, help="local Piccolo-0.8B-VL directory")
     parser.add_argument("--train", type=Path, required=True)
-    parser.add_argument("--dev", type=Path, help="optional separate dev file")
+    parser.add_argument("--validation", "--dev", dest="dev", type=Path,
+                        help="separate validation file (legacy dev is also accepted)")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--epochs", type=int, default=3)
     parser.add_argument("--lr", type=float, default=1e-4)
@@ -251,7 +266,11 @@ def main(argv=None) -> int:
     torch.manual_seed(args.seed)
     tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
 
-    samples, skipped = build_samples(args.train, tokenizer, args.max_seq_len, "train", args.limit)
+    # Only the historical same-file train/dev layout uses the combined input.
+    samples, skipped = build_samples(
+        args.train, tokenizer, args.max_seq_len, "train", args.limit,
+        combined_legacy=args.dev is None,
+    )
     if not samples:
         raise SystemExit("no training samples compiled; check --train and --max-seq-len")
     print(f"train samples: {len(samples)} | skipped: {len(skipped)}")
@@ -260,9 +279,13 @@ def main(argv=None) -> int:
             print("  skip:", item)
 
     if args.dev:
-        dev_samples, dev_skipped = build_samples(args.dev, tokenizer, args.max_seq_len, "dev")
+        dev_samples, dev_skipped = build_samples(args.dev, tokenizer, args.max_seq_len, "validation")
+        if not dev_samples:
+            parser.error("explicit validation file has no usable samples")
     else:
-        dev_samples, dev_skipped = build_samples(args.train, tokenizer, args.max_seq_len, "dev")
+        dev_samples, dev_skipped = build_samples(
+            args.train, tokenizer, args.max_seq_len, "validation", combined_legacy=True,
+        )
     print(f"dev samples: {len(dev_samples)} | skipped: {len(dev_skipped)}")
 
     if args.dry_run:

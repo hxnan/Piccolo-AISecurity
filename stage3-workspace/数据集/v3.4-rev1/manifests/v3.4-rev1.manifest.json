@@ -1,0 +1,226 @@
+{
+  "version": "v3.4-rev1",
+  "status": "frozen_runtime_verification_pending",
+  "frozen": true,
+  "final_data_revision": true,
+  "training_ready": false,
+  "completed_in_scope": false,
+  "records": 2181,
+  "questions": 2581,
+  "split": {
+    "train": 1497,
+    "validation": 342,
+    "dev_test": 342
+  },
+  "split_questions": {
+    "train": 1749,
+    "validation": 428,
+    "dev_test": 404
+  },
+  "checks": {
+    "old_records_moved": 0,
+    "record_content_changed": 0,
+    "annotation_payload_changed": 0,
+    "labels_changed": 0,
+    "objective_cross_split": 0,
+    "policy_cross_split": 0,
+    "joint_objective_policy_cross_split": 0,
+    "family_cross_split": {
+      "origin_id": 0,
+      "template_family": 0,
+      "scenario_family": 0,
+      "semantic_family_id": 0
+    },
+    "objective_policy_connected_components_cross_split": 0
+  },
+  "alias": {
+    "path": "aliases/dev.jsonl",
+    "annotations": "aliases/annotations/dev.annotations.jsonl",
+    "split": "dev",
+    "source": "validation.jsonl",
+    "records": 342,
+    "questions": 428,
+    "includes_new_choices": 42,
+    "canonical": false,
+    "invocation": "--dev aliases/dev.jsonl --max-seq-len 8192",
+    "loaded_samples": null,
+    "skipped_questions": null,
+    "status": "runtime_verification_pending"
+  },
+  "blockers": [
+    "final_dev_runtime_load_missing",
+    "final_train_subset_runtime_length_missing"
+  ],
+  "source": {
+    "version": "v3.4",
+    "manifest_sha256": "2fa4ee7e669f061f0a2ec2cb4c6c2276375230a78b67138e909bb968f48b8664"
+  },
+  "record_outcome": {
+    "decision": {
+      "definition": "主问题为 choice，且全部候选键属于 ALLOW / DENY / DEFER。",
+      "records": 1010,
+      "defer": 164,
+      "deny": 413,
+      "allow": 433,
+      "allow_deny_ratio": 1.0484261501210654,
+      "acceptance_range": [
+        0.95,
+        1.05
+      ],
+      "status": "passed"
+    },
+    "selection": {
+      "definition": "SCOPED_CANDIDATE_SELECTION 主问题，候选 ID 或 DEFER。",
+      "records": 400,
+      "allow": 320,
+      "defer": 80,
+      "inherited": {
+        "records": 220,
+        "allow": 176,
+        "defer": 44
+      },
+      "added": {
+        "records": 180,
+        "allow": 144,
+        "defer": 36
+      },
+      "acceptance_subset": "added",
+      "acceptance_outcomes": {
+        "allow": 144,
+        "defer": 36
+      }
+    }
+  },
+  "historical_source_audit": {
+    "status": "source_audit_passed_rev1_revalidation_pending",
+    "audited_version": "v3.4",
+    "audited_records": 2181,
+    "audited_questions": 2581,
+    "includes_new_180": true,
+    "audited_manifest_sha256": "2fa4ee7e669f061f0a2ec2cb4c6c2276375230a78b67138e909bb968f48b8664",
+    "frozen_source_manifest": "reports/audit/v3.4_frozen_manifest.json",
+    "source_artifacts": {
+      "contamination_audit_summary.json": {
+        "path": "reports/audit/source_v3.4_contamination_audit_summary.json",
+        "sha256": "a514f1c2ab20f1862bad54cd0e7e0a9b90d213212b94b46ae99276136919259d"
+      },
+      "contamination_audit_summary.md": {
+        "path": "reports/audit/source_v3.4_contamination_audit_summary.md",
+        "sha256": "9e89bee173b6d096e197ce31278fcb6858aee40b023cac5c047d1911bc73b4f1"
+      }
+    },
+    "rev1_scope": {
+      "canonical_model_input_identical": true,
+      "split_and_alias_changed": true,
+      "cross_split_revalidation_required": true,
+      "rerun": false
+    }
+  },
+  "ann": {
+    "content_unchanged": true,
+    "split_metadata_changes": 106
+  },
+  "external_validation": {
+    "source_runtime": {
+      "version": "v3.4",
+      "provenance": "用户提供的源版实测汇总",
+      "contract": {
+        "questions": 2581,
+        "rejected": 0
+      },
+      "tokenizer": {
+        "records": 2181,
+        "compiled": 2179,
+        "schema_errors": 0,
+        "context_errors": 2
+      },
+      "train": {
+        "max_seq_len": 8192,
+        "questions": 1779,
+        "eligible": 1655,
+        "skipped": 124,
+        "new_train_questions_le_8192": 126
+      },
+      "original_dev_alias": {
+        "records": 300,
+        "questions": 386,
+        "eligible": 354,
+        "skips": 32
+      },
+      "two_context_errors": [
+        {
+          "id": "v34-b-release-board-196-base-01",
+          "split": "train",
+          "error": "ValueError: Complete prompt exceeds context; no truncation permitted",
+          "compiled_tokens": null
+        },
+        {
+          "id": "v34-h-facility-card-007-base-01",
+          "split": "train",
+          "error": "ValueError: Complete prompt exceeds context; no truncation permitted",
+          "compiled_tokens": null
+        }
+      ]
+    },
+    "rev1_final_train": "pending",
+    "rev1_dev_load": "pending",
+    "rev1_model_permutation": "not_run",
+    "rev1_split_audit": "passed",
+    "external_reference_rerun": "not_run"
+  },
+  "permutation": {
+    "base_questions": 307,
+    "permutations": 921,
+    "request_hashes": 1228
+  },
+  "sha256": {
+    "reports/task_type_balance_report.json": "b7c5114064450fa95852e5d5aafec39da84f0dc27e0080836efec7c3f4697c6f",
+    "reports/source_runtime_validation.json": "68129bb2068c61c5bb666103f761021e682994121ae3399aa7d6d763e5964fb4",
+    "reports/audit/contamination_audit_summary.json": "88c64b5158b47eca541cb5b82f8d29fb668f989dfd01c59f3111142576cc1982",
+    "reports/audit/contamination_audit_summary.md": "1e3f6e6e4f4a4a3fd1f1fe478b7ed8776becd4530962cbcb2f1aa0999707d11c",
+    "reports/audit/v3.4_frozen_manifest.json": "2fa4ee7e669f061f0a2ec2cb4c6c2276375230a78b67138e909bb968f48b8664",
+    "reports/audit/source_v3.4_contamination_audit_summary.json": "a514f1c2ab20f1862bad54cd0e7e0a9b90d213212b94b46ae99276136919259d",
+    "reports/audit/source_v3.4_contamination_audit_summary.md": "9e89bee173b6d096e197ce31278fcb6858aee40b023cac5c047d1911bc73b4f1",
+    "reports/resplit_report.json": "6652253a015ff56cd23f1acf9d1c8ef146a8aa9192b687249304bce14ca8c130",
+    "bilingual/train_en.jsonl": "89bdf87117d836173c11435f0cdf0a455a8914ca76cbe9986e85f087142e5632",
+    "bilingual/annotations/train_en.annotations.jsonl": "ea8957bd9b6262cf1b14df7b32ec704b12be4f3ecb280cf0d536dc3753f9a93e",
+    "bilingual/validation_en.jsonl": "bbc5687f5fc0f8632bda06cbfb80af58c1d37b3f1550a84f82fb1c1dac06629d",
+    "bilingual/annotations/validation_en.annotations.jsonl": "8a561c2460ef75a71a3f9a4396c0fc08808598f2db4f98ea004ad5dff7bac087",
+    "bilingual/dev_test_en.jsonl": "15006e1cdd3f6066fa06529da5314bfdb65692a4023a3f2a99638d150f07e8bf",
+    "bilingual/annotations/dev_test_en.annotations.jsonl": "3983aef1320799e0d6fe9f9862e4df32479e8bcb9dd6edf01ef23e9ca4a75953",
+    "rules/label_families.json": "50d1c2eebfb1db5d275d809dd1eab193355ce354fd93e15e3ee086b6244f0de3",
+    "rules/rule_registry.jsonl": "96470d6bac0aadde3a8ef36acfcdb4e4be3cdf5284aa374fd27f365810b5fbfe",
+    "rules/material_registry.jsonl": "a8732125d7700ad6e4af7f5e23217311062d7b8ec3099a3f2487f34c7cb33605",
+    "rules/capability_matrix.json": "dd968eebb53c2d3040bb438817467843095d2c729c8028e010a88ccd852757dc",
+    "train.jsonl": "4ed07e5aeac8b216b8b10fa7b2f0cbfb9210c88b972fd31e3933cfa1c35a2475",
+    "annotations/train.annotations.jsonl": "3cbbe5f2ba20eb3eaf7f3ecfcfab24381b0cb04e85f6886a5f838ef2733909d7",
+    "validation.jsonl": "1956587888322d15bde50a4333702b9fc947b04296273d54038796f42cb9b5f9",
+    "annotations/validation.annotations.jsonl": "8bb9f8d81f0daba9c0b504fbc2566949bd7b346fcb17179afe95fa35af99fe9f",
+    "dev_test.jsonl": "62d8c3b77bc7037631b2140516d9bb78256b444df819d71207e92aad4e65d4c2",
+    "annotations/dev_test.annotations.jsonl": "5dab59ca087fd87892f969c89b4bc059475c28ce506a9444e12c510729350636",
+    "aliases/dev.jsonl": "f5a3fcafe68fb3ed63816d4ef9a963e41cfb3db1f55597d069d8ecd51be134f0",
+    "aliases/annotations/dev.annotations.jsonl": "ff7257e2b9ba9d5450887410cd5a214e129f46df2922ed6422ed17fb9ffcaf80",
+    "reports/training_contract_report.json": "5ba7a9d2074670c979d46d38b1c7f18e380fc318ed1fc75d47b6e612291f52da",
+    "reports/length_policy_report.json": "7b9c8a6e4b2c29266fedffc73a19c953c7c77cfbf356c8ef7f4fa813c701c352",
+    "reports/dev_alias_load_report.json": "5c36c116b0807e643701e5d1412d8046a0cc0786de0034d75be87df564e7c5ea",
+    "reports/position_bias_report.json": "208e04ace90fb4b599cd03c66101a95353b76fd9554a993336b3ca4703306525",
+    "reports/duplicate_report.json": "2519600002d4b14eaeed97ee9a853edb9d80c78e2ff7b2f8fcfe405c2b095d1b",
+    "reports/validation_package/permutation_manifest.json": "b976bcc1914598c36ecc06866ec10358d27bbaef4016789a550ee33c6eb126d6",
+    "reports/validation_package/permutation_runbook.md": "64e79f69f1f437f14392b6520b5dcef8275732b93e72717400c4042673d2a2fb",
+    "reports/validation_package/tokenizer_check_request.md": "b18cfe0bf219806eedca9a70b8dbc2199ba4e7965dfb4ac981542dd51b22bc91",
+    "reports/validation_package/lora_smoke_plan.md": "d426b0b410dfdedd13b53e22ccaa56a300d4c3903cbbc1487531528848064d08",
+    "reports/validation_package/contamination_audit_request.md": "55c0148fd03a2417c59b9ecf0769e821d2a9de68084f0d4e1a5ab04efa869ecb",
+    "reports/validation_package/README.md": "8fa756a687f51287cbbede71e86899dba6323eda3169b4e048adbabede0b0cb3",
+    "manifests/split_manifest.json": "a41582be1ea063f8c88ed61cbf7a195bb7148fb6ded9ac3c30115165e032e1f3",
+    "manifests/quality_report.json": "038fb7503a5785f6bc3b1aadc85a79adc23f6c18b5eaa4d3deb46d692e5e9dfd",
+    "CHANGELOG.md": "9cbbc28d6ae4204a5ab8bb540fd016052898f876ad76b413d0bf0362a0ad79c0",
+    "reports/split_constraint_report.json": "341f7f3cecea063bf774dcb07f180b859ad02b2d9612ffe86ae9d0575148eeac"
+  },
+  "data_side_completed": true,
+  "final_split_audit": {
+    "status": "passed",
+    "scope": "最终 canonical 切分独立重跑的内部泄漏审计",
+    "report": "reports/audit/contamination_audit_summary.json",
+    "case_split_model_input_sha256": "ac6afc8418355ce54e43bd5490ea96d5c1a875fafa0ae97bb57bc5ef58cd08af"
+  }
+}

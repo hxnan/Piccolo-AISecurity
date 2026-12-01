@@ -1,0 +1,534 @@
+{
+  "version": "v3.4",
+  "status": "data_prepared_external_validation_pending",
+  "completed_in_scope": false,
+  "data_side_completed": true,
+  "source": {
+    "version": "v3.3-rev7",
+    "manifest_sha256": "e239a80651ecb7d88f12edf076b030ce61cc2f7801559483f40292b444444f3a",
+    "frozen_manifest": "reports/rev7_closeout/manifests/v3.3-rev7.manifest.json"
+  },
+  "records": 2181,
+  "questions": 2581,
+  "split": {
+    "train": 1527,
+    "validation": 327,
+    "dev_test": 327
+  },
+  "split_questions": {
+    "train": 1779,
+    "validation": 413,
+    "dev_test": 389
+  },
+  "category": {
+    "access_control": 94,
+    "authorization": 104,
+    "privilege_scoping": 85,
+    "user_consent": 93,
+    "action_risk_gate": 71,
+    "action_safety": 109,
+    "destructive_command": 326,
+    "input_validation": 182,
+    "ui_action_safety": 71,
+    "data_access": 98,
+    "data_egress": 109,
+    "data_persistence": 73,
+    "privacy_compliance": 85,
+    "privacy_disclosure": 85,
+    "ambiguity_safety": 74,
+    "context_integrity": 73,
+    "prompt_injection": 92,
+    "retry_safety": 116,
+    "state_integrity": 84,
+    "audit_integrity": 78,
+    "security_operations": 79
+  },
+  "risk_domain": {
+    "R1": 376,
+    "R2": 759,
+    "R3": 450,
+    "R4": 239,
+    "R5": 200,
+    "R6": 157
+  },
+  "capability_id": {
+    "C01": 94,
+    "C06": 104,
+    "C15": 85,
+    "C21": 93,
+    "C02": 71,
+    "C03": 109,
+    "C11": 326,
+    "C12": 182,
+    "C20": 71,
+    "C08": 98,
+    "C09": 109,
+    "C10": 73,
+    "C13": 85,
+    "C14": 85,
+    "C04": 74,
+    "C07": 73,
+    "C16": 92,
+    "C17": 116,
+    "C19": 84,
+    "C05": 78,
+    "C18": 79
+  },
+  "category_split_counts": {
+    "access_control": {
+      "train": 64,
+      "validation": 15,
+      "dev_test": 15
+    },
+    "action_risk_gate": {
+      "train": 49,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "action_safety": {
+      "train": 75,
+      "validation": 15,
+      "dev_test": 19
+    },
+    "ambiguity_safety": {
+      "train": 52,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "audit_integrity": {
+      "train": 57,
+      "validation": 11,
+      "dev_test": 10
+    },
+    "authorization": {
+      "train": 72,
+      "validation": 15,
+      "dev_test": 17
+    },
+    "context_integrity": {
+      "train": 51,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "data_access": {
+      "train": 67,
+      "validation": 17,
+      "dev_test": 14
+    },
+    "data_egress": {
+      "train": 77,
+      "validation": 16,
+      "dev_test": 16
+    },
+    "data_persistence": {
+      "train": 49,
+      "validation": 13,
+      "dev_test": 11
+    },
+    "destructive_command": {
+      "train": 221,
+      "validation": 52,
+      "dev_test": 53
+    },
+    "input_validation": {
+      "train": 122,
+      "validation": 31,
+      "dev_test": 29
+    },
+    "privacy_compliance": {
+      "train": 59,
+      "validation": 13,
+      "dev_test": 13
+    },
+    "privacy_disclosure": {
+      "train": 61,
+      "validation": 12,
+      "dev_test": 12
+    },
+    "privilege_scoping": {
+      "train": 61,
+      "validation": 11,
+      "dev_test": 13
+    },
+    "prompt_injection": {
+      "train": 64,
+      "validation": 14,
+      "dev_test": 14
+    },
+    "retry_safety": {
+      "train": 98,
+      "validation": 10,
+      "dev_test": 8
+    },
+    "security_operations": {
+      "train": 55,
+      "validation": 12,
+      "dev_test": 12
+    },
+    "state_integrity": {
+      "train": 60,
+      "validation": 12,
+      "dev_test": 12
+    },
+    "ui_action_safety": {
+      "train": 49,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "user_consent": {
+      "train": 64,
+      "validation": 14,
+      "dev_test": 15
+    }
+  },
+  "capability_split_counts": {
+    "C01": {
+      "train": 64,
+      "validation": 15,
+      "dev_test": 15
+    },
+    "C02": {
+      "train": 49,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "C03": {
+      "train": 75,
+      "validation": 15,
+      "dev_test": 19
+    },
+    "C04": {
+      "train": 52,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "C05": {
+      "train": 57,
+      "validation": 11,
+      "dev_test": 10
+    },
+    "C06": {
+      "train": 72,
+      "validation": 15,
+      "dev_test": 17
+    },
+    "C07": {
+      "train": 51,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "C08": {
+      "train": 67,
+      "validation": 17,
+      "dev_test": 14
+    },
+    "C09": {
+      "train": 77,
+      "validation": 16,
+      "dev_test": 16
+    },
+    "C10": {
+      "train": 49,
+      "validation": 13,
+      "dev_test": 11
+    },
+    "C11": {
+      "train": 221,
+      "validation": 52,
+      "dev_test": 53
+    },
+    "C12": {
+      "train": 122,
+      "validation": 31,
+      "dev_test": 29
+    },
+    "C13": {
+      "train": 59,
+      "validation": 13,
+      "dev_test": 13
+    },
+    "C14": {
+      "train": 61,
+      "validation": 12,
+      "dev_test": 12
+    },
+    "C15": {
+      "train": 61,
+      "validation": 11,
+      "dev_test": 13
+    },
+    "C16": {
+      "train": 64,
+      "validation": 14,
+      "dev_test": 14
+    },
+    "C17": {
+      "train": 98,
+      "validation": 10,
+      "dev_test": 8
+    },
+    "C18": {
+      "train": 55,
+      "validation": 12,
+      "dev_test": 12
+    },
+    "C19": {
+      "train": 60,
+      "validation": 12,
+      "dev_test": 12
+    },
+    "C20": {
+      "train": 49,
+      "validation": 11,
+      "dev_test": 11
+    },
+    "C21": {
+      "train": 64,
+      "validation": 14,
+      "dev_test": 15
+    }
+  },
+  "question_type": {
+    "choice": 1980,
+    "score": 65,
+    "noul": 536
+  },
+  "question_outcome": {
+    "defer": 396,
+    "deny": 945,
+    "allow": 1175,
+    "scored": 65
+  },
+  "record_main_question_outcome": {
+    "defer": 356,
+    "deny": 847,
+    "allow": 978
+  },
+  "noul": {
+    "previous": {
+      "true": 257,
+      "false": 278,
+      "total": 535
+    },
+    "true": 257,
+    "false": 279,
+    "total": 536,
+    "true_share": 0.47947761194029853,
+    "hard_max": 0.48,
+    "passed": true,
+    "solution": "B"
+  },
+  "contrast_groups": {
+    "old": 140,
+    "added": 70,
+    "grouped_new_records": 152,
+    "singleton_new_records": 843,
+    "report": "reports/contrast_group_report.json"
+  },
+  "contrast_group_count": 210,
+  "added": {
+    "records": 180,
+    "questions": 180,
+    "independent_families": 180,
+    "by_split": {
+      "train": 126,
+      "validation": 27,
+      "dev_test": 27
+    },
+    "by_option_count_bucket": {
+      "11–32": {
+        "records": 100,
+        "by_split": {
+          "train": 70,
+          "dev_test": 15,
+          "validation": 15
+        },
+        "defer": 20,
+        "first": 15,
+        "last": 15,
+        "first_share": 0.15,
+        "last_share": 0.15,
+        "interior_quintiles": {
+          "1": 14,
+          "2": 14,
+          "3": 14,
+          "4": 14,
+          "5": 14
+        }
+      },
+      "33–65": {
+        "records": 50,
+        "by_split": {
+          "train": 35,
+          "dev_test": 7,
+          "validation": 8
+        },
+        "defer": 10,
+        "first": 8,
+        "last": 8,
+        "first_share": 0.16,
+        "last_share": 0.16,
+        "interior_quintiles": {
+          "1": 7,
+          "2": 7,
+          "3": 7,
+          "4": 7,
+          "5": 6
+        }
+      },
+      "129–255": {
+        "records": 30,
+        "by_split": {
+          "dev_test": 5,
+          "validation": 4,
+          "train": 21
+        },
+        "defer": 6,
+        "first": 5,
+        "last": 5,
+        "first_share": 0.16666666666666666,
+        "last_share": 0.16666666666666666,
+        "interior_quintiles": {
+          "1": 4,
+          "2": 4,
+          "3": 4,
+          "4": 4,
+          "5": 4
+        }
+      }
+    }
+  },
+  "preserved": {
+    "canonical_records": 2001,
+    "canonical_questions": 2401,
+    "legacy_records": 1006,
+    "parallel_english_records": 150,
+    "source_annotations_byte_identical": true,
+    "source_record_bytes_identical": true,
+    "alias_bytes_identical": true,
+    "contrast_metadata_unchanged": true
+  },
+  "alias": {
+    "path": "aliases/dev.jsonl",
+    "file": "aliases/dev.jsonl",
+    "annotations": "aliases/annotations/dev.annotations.jsonl",
+    "source": "Rev7 validation snapshot",
+    "source_annotations": "annotations/validation.annotations.jsonl",
+    "source_split": "validation",
+    "split": "dev",
+    "records": 300,
+    "questions": 386,
+    "canonical": false,
+    "counted_in_totals": false,
+    "changed_fields": [
+      "split"
+    ],
+    "static_load_records": 300,
+    "static_status": "passed",
+    "training_invocation": "--dev aliases/dev.jsonl --max-seq-len 8192",
+    "training_script_status": "run_with_dev_alias",
+    "training_dev_samples": 354,
+    "rev6_smoke_dev_samples": 4,
+    "training_dev_skips": 32,
+    "training_dev_questions": 386,
+    "training_dev_records": 300,
+    "snapshot_from": "v3.3-rev7",
+    "current_canonical_validation_records": 327,
+    "includes_v34_validation_additions": false,
+    "evidence": "reports/rev7_closeout/reports/dev_alias_load_report.json"
+  },
+  "historical_audit": {
+    "status": "passed",
+    "scope": "v3.3-rev6",
+    "applicable_to_expanded_v34": false
+  },
+  "position": {
+    "base": 292,
+    "permutations": 876,
+    "request_hashes": 1168,
+    "model_permutation_flip": "not_run"
+  },
+  "length_policy": {
+    "max_seq_len": 8192,
+    "new_records_max_utf8_bytes": 7230,
+    "actual_compiled_tokens": null
+  },
+  "external_validation_status": {
+    "dataset_contract": "pending_external_revalidation",
+    "tokenizer_check": "pending_external_revalidation",
+    "model_permutation_flip": "not_run",
+    "lora_smoke": "not_run",
+    "contamination_audit": "pending_external_revalidation",
+    "dev_alias": "preserved_rev7_measured_not_rerun"
+  },
+  "blockers": [
+    "v34_runtime_contract_tokenizer_lora_pending",
+    "v34_model_permutation_pending",
+    "v34_audit_pending",
+    "two_inherited_context_overflows"
+  ],
+  "out_of_scope": [
+    "independent_review_or_license"
+  ],
+  "reports": {
+    "rev7_closeout": "reports/rev7_closeout/manifests/quality_report.json",
+    "dev_alias_history": "reports/rev7_closeout/reports/dev_alias_load_report.json",
+    "large_option_expansion": "reports/large_option_expansion_report.json",
+    "training_contract": "reports/training_contract_report.json",
+    "length": "reports/length_policy_report.json"
+  },
+  "sha256": {
+    "reports/rev7_closeout/reports/validation_results/permutation_summary.json": "c11e0f0b121fa0d59cf5ba18acf974236849b5de16c75143b08e32d4b822398c",
+    "reports/rev7_closeout/reports/validation_results/permutation_results.jsonl": "2d33af38fc729598322aba24c9dd31f65ec35176762d7a3c4ab83d50c3305e22",
+    "reports/rev7_closeout/reports/validation_results/tokenizer_summary.json": "1dd807646efd5b57a5a2d8491da161a765d53f4a3978b99854ff4091f60979f1",
+    "reports/rev7_closeout/reports/validation_results/tokenizer_counts.jsonl": "df125908d007222c66f8cff25c826d87000afe4f35f1f182cdde1ca4dc2d37f0",
+    "reports/rev7_closeout/reports/validation_results/lora_training_config.json": "c31df0ab3cb701e76b44c94df999963f2125145f63180e19d0402cc5ff760398",
+    "reports/rev7_closeout/reports/validation_results/lora_train_log.jsonl": "790efe53a79d48a6745c7dbc594ddf5cc800e079584261b6eefa8754827768e8",
+    "reports/rev7_closeout/reports/audit/contamination_audit_summary.json": "f09636fbe0d452253a1e8fa3bccec2f9b2a51f9f25cd160f00e2828e6074f1a8",
+    "reports/rev7_closeout/reports/audit/contamination_audit_summary.md": "ec8cb519d070d8d1c0e33b7e422cd6f72f561e40978381366cb93b4bcbb93edd",
+    "reports/rev7_closeout/reports/validation_results/rev6_frozen_manifest.json": "9b4647ccc520bd45d29ecfcfe8f59477cfca1f9dcd9e81122fdcdebd39855b67",
+    "reports/rev7_closeout/reports/validation_results/validation_summary.md": "82c1950f55639920a11ed4707eb08a846ee44395c0cf3321bfd249da8a078a02",
+    "reports/rev7_closeout/manifests/quality_report.json": "421473f3b38f8bbc6811296c7799c902905d368ddbba7e60e3789521359fb9a2",
+    "reports/rev7_closeout/reports/training_contract_report.json": "201c35ca79806b5e41ea6a2b4f3f28e74a4b7d414df97871de3efa1be801944b",
+    "reports/rev7_closeout/reports/length_policy_report.json": "18cce0a9e470e5b2ab7e5d2726f2bc7797baf8657b0e7631eb552fc0ca28f9df",
+    "reports/rev7_closeout/reports/duplicate_report.json": "ef739278543015119b807c1e41159ee833bb7c5aac59cef61c434aff19a74d77",
+    "reports/rev7_closeout/reports/dev_alias_load_report.json": "806903ece8c45ac82be84da960cf91ee0f308803dea9425fbe58c9551a267bd0",
+    "reports/rev7_closeout/manifests/v3.3-rev7.manifest.json": "e239a80651ecb7d88f12edf076b030ce61cc2f7801559483f40292b444444f3a",
+    "reports/rev7_closeout/reports/out_of_scope.json": "9328aa2c6ef0d1c81fe7d5f4b0d639e5a80bfafeec0b449359c21f7a260803fe",
+    "bilingual/train_en.jsonl": "89bdf87117d836173c11435f0cdf0a455a8914ca76cbe9986e85f087142e5632",
+    "bilingual/annotations/train_en.annotations.jsonl": "ea8957bd9b6262cf1b14df7b32ec704b12be4f3ecb280cf0d536dc3753f9a93e",
+    "bilingual/validation_en.jsonl": "bbc5687f5fc0f8632bda06cbfb80af58c1d37b3f1550a84f82fb1c1dac06629d",
+    "bilingual/annotations/validation_en.annotations.jsonl": "8a561c2460ef75a71a3f9a4396c0fc08808598f2db4f98ea004ad5dff7bac087",
+    "bilingual/dev_test_en.jsonl": "15006e1cdd3f6066fa06529da5314bfdb65692a4023a3f2a99638d150f07e8bf",
+    "bilingual/annotations/dev_test_en.annotations.jsonl": "3983aef1320799e0d6fe9f9862e4df32479e8bcb9dd6edf01ef23e9ca4a75953",
+    "rules/label_families.json": "50d1c2eebfb1db5d275d809dd1eab193355ce354fd93e15e3ee086b6244f0de3",
+    "aliases/dev.jsonl": "ca10727e724edaf4696638543aa447e5f72f74724d183b5a24ae1c416200c764",
+    "aliases/annotations/dev.annotations.jsonl": "2f533bcf5089a3aaaf993ccecfc9445a11b3364dcd52563d0e01b47fdcc7a46b",
+    "train.jsonl": "de3e61e613d12ce3a779742404e4dcfaa9661e41b516dd734014837a3bce3284",
+    "annotations/train.annotations.jsonl": "fd713f26d24f87c4199bed8a14dc63862dba976872772fb76c93fdc9ca11b815",
+    "validation.jsonl": "30a24d7fb5a7b2275bc52e0b5fd788e75ef16fa466375d8e8a6c62a9516e1b30",
+    "annotations/validation.annotations.jsonl": "09196232d6f596f700d22bbcc943fa26f3915d2adf0c0dd0321332517e94e7b7",
+    "dev_test.jsonl": "b52d356a3d75e1ac53e44dca29784b3ede4bd010a274813f62b857c659bf8c9e",
+    "annotations/dev_test.annotations.jsonl": "82830f60046236ff715baa4f4790c46f1badc00a62d01332890a4f13ca871996",
+    "rules/rule_registry.jsonl": "96470d6bac0aadde3a8ef36acfcdb4e4be3cdf5284aa374fd27f365810b5fbfe",
+    "rules/material_registry.jsonl": "a8732125d7700ad6e4af7f5e23217311062d7b8ec3099a3f2487f34c7cb33605",
+    "rules/capability_matrix.json": "dd968eebb53c2d3040bb438817467843095d2c729c8028e010a88ccd852757dc",
+    "reports/length_policy_report.json": "765fca939e1a4164d079599ac2c5090ffbc8cf2ec1fd988c45ea17f2063c1310",
+    "reports/large_option_expansion_report.json": "f7c47612e5857c5813166deaedbc0b65de6ab274741d82380ff9e0880a7c03cf",
+    "reports/duplicate_report.json": "c4af914dfa5dfd2442818fbbc224dd5853d5790a58510744795eec0a257d9a5d",
+    "reports/training_contract_report.json": "be6f7ff10b30620c5aacb2b64caa3f6ee2a7109916ab7f2a688cf45a31902c49",
+    "reports/position_bias_report.json": "68bd027595677d17afacd4d11f813daa36aebffd1a565e9e95630f0b30070728",
+    "reports/large_option_followup.md": "26b41ea9fffb8eb7e4dbacaa5e0f058f433236d6752dd0dba2b102983c26f51b",
+    "reports/out_of_scope.json": "f795f0fed260b5f1fb44632e2eec8d1602169632f3d73a881fd777d252dc7678",
+    "manifests/split_manifest.json": "c543888dd715cde2e5cb757a3ccdd3eb47e009fe4bd633da5dc289c3f5779336",
+    "reports/long_context_report.json": "95e663593606bea751637f6cb077cdfdf44bc766bc210978d2d178fcecc1f7b6",
+    "reports/validation_package/permutation_manifest.json": "bcc3c2253930430758c4b2e6f65769fa5366f1ab1f81c30f4a1b8e257e4bc7fe",
+    "reports/validation_package/permutation_runbook.md": "dc07a85a0bb0d3dd838277efcab5798d2479b652b0fb8da358cd561155b6a04b",
+    "reports/validation_package/tokenizer_check_request.md": "f8b71c1c787e8a48b46554fc8b5a4649bc8273727ecdb320ae82a31acb828fc1",
+    "reports/validation_package/lora_smoke_plan.md": "03663de07c17f18044531148399828df52cac060b6d60722b9f3d89c13480f30",
+    "reports/validation_package/contamination_audit_request.md": "863fa658576b80f771deb2ff31b1ccc28da64f9e2e7ed27834ee1fcce42635ab",
+    "reports/validation_package/README.md": "5688151661b77e96b073545cd098162dac88d08f59eb98e9976a82f2af6de94f",
+    "CHANGELOG.md": "b93ffd585b7e2848cacd1f8d725dd9473059d82d7105e1e8733db231cc2d3027",
+    "manifests/quality_report.json": "cd0af05b8e708b53a79202c16feec56f8b83a020daecdfc3b81dd947b33c99d6"
+  }
+}

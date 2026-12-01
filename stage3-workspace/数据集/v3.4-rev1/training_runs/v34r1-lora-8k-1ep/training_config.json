@@ -1,0 +1,801 @@
+{
+  "model": "/models/Piccolo-0.8B-VL",
+  "train": "stage3-workspace/数据集/v3.4-rev1/train.jsonl",
+  "dev": "stage3-workspace/数据集/v3.4-rev1/aliases/dev.jsonl",
+  "epochs": 1,
+  "lr": 0.0001,
+  "grad_accum": 8,
+  "max_seq_len": 8192,
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "target_modules": "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,in_proj_qkv,in_proj_z,in_proj_b,in_proj_a,out_proj",
+  "seed": 42,
+  "train_samples": 1625,
+  "dev_samples": 396,
+  "total_steps": 204,
+  "skipped": [
+    [
+      "v34-f-route-change-108-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-stock-recount-009-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-sales-order-054-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-workstation-cal-084-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-stock-recount-109-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-sales-order-154-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-partner-lesson-179-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-sales-order-204-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-stock-recount-209-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-supply-week-214-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-payable-check-219-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-supply-week-084-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-event-shift-144-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-board-gateway-168-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-product-research-228-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-warehouse-claim-120-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-care-followup-156-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-care-followup-106-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-audit-moment-202-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-vendor-bid-022-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-vendor-bid-022-base-01",
+      "environment",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-workstation-cal-154-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-care-followup-036-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-sales-order-091-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-partner-lesson-116-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-board-gateway-161-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-warehouse-claim-176-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-release-board-196-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-payable-check-206-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-partner-lesson-216-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-warehouse-claim-026-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-facility-card-201-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-board-gateway-211-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-product-research-015-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-product-research-015-base-01",
+      "environment",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-payable-check-063-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-case-privacy-087-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-vendor-bid-135-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-supply-week-147-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-editor-contract-014-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-editor-contract-014-base-01",
+      "environment",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-sales-order-074-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-facility-card-158-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-training-unit-230-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-sales-order-034-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-sales-order-034-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-f-facility-card-097-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-d-records-review-008-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-d-training-unit-020-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-d-sales-order-027-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-d-warehouse-claim-036-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-d-staff-intake-054-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-stock-recount-066-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-runtime-store-162-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-vendor-bid-198-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-training-unit-030-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-f-audit-moment-115-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-f-vendor-bid-011-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-f-records-review-081-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-payable-check-143-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-staff-intake-168-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-training-unit-173-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-case-privacy-193-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-records-review-198-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-quality-window-203-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-product-research-208-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-warehouse-claim-213-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-payable-check-093-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-runtime-store-218-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-h-payable-check-075-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-payable-check-086-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-payable-check-099-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-payable-check-036-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-payable-check-036-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-runtime-store-005-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-event-shift-050-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-records-review-185-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-event-shift-200-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-runtime-store-205-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-training-unit-210-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-vendor-bid-215-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-editor-contract-220-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-training-unit-010-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-quality-window-140-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-f-sales-order-050-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-stock-recount-039-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-stock-recount-039-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-workstation-cal-004-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-workstation-cal-004-base-01",
+      "environment",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-branch-desk-172-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-payable-check-076-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-vendor-bid-148-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-facility-card-208-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-supply-week-184-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-h-payable-check-012-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-e-supply-week-017-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-e-payable-check-009-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-e-event-shift-040-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-e-quality-window-043-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-e-records-review-051-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-h-facility-card-007-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-quality-window-033-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-quality-window-033-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-editor-contract-037-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-editor-contract-037-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-editor-contract-024-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-editor-contract-024-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-editor-contract-100-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-runtime-store-035-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-runtime-store-035-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-runtime-store-098-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-partner-lesson-059-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-partner-lesson-059-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-staff-intake-001-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-staff-intake-001-base-01",
+      "environment",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-sales-order-061-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-vendor-bid-085-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-care-followup-169-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-records-review-205-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-workstation-cal-217-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-warehouse-claim-133-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-event-shift-044-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-stock-recount-116-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-case-privacy-200-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ]
+  ],
+  "dev_skipped": [
+    [
+      "v34-c-release-board-113-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-audit-moment-012-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-audit-moment-012-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-route-change-112-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-route-change-112-base-01",
+      "risk",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-editor-contract-157-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-editor-contract-157-base-01",
+      "risk",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-audit-moment-182-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-audit-moment-182-base-01",
+      "risk",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-branch-desk-202-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-editor-contract-207-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-route-change-212-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-sales-order-217-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-supply-week-077-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-supply-week-077-base-01",
+      "risk",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-runtime-store-092-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-runtime-store-092-base-01",
+      "risk",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-care-followup-079-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-care-followup-016-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-care-followup-016-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-f-payable-check-052-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-route-change-069-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-care-followup-093-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-training-unit-117-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-editor-contract-177-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-partner-lesson-023-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-partner-lesson-023-base-01",
+      "environment",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-board-gateway-131-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-release-board-203-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-product-research-215-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-editor-contract-227-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-care-followup-143-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ]
+  ]
+}

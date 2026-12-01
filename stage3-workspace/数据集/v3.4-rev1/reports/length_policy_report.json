@@ -1,0 +1,104 @@
+{
+  "version": "v3.4-rev1",
+  "max_seq_len": 32768,
+  "source_version_metrics": {
+    "version": "v3.4",
+    "provenance": "用户提供的源版实测汇总",
+    "contract": {
+      "questions": 2581,
+      "rejected": 0
+    },
+    "tokenizer": {
+      "records": 2181,
+      "compiled": 2179,
+      "schema_errors": 0,
+      "context_errors": 2
+    },
+    "train": {
+      "max_seq_len": 8192,
+      "questions": 1779,
+      "eligible": 1655,
+      "skipped": 124,
+      "new_train_questions_le_8192": 126
+    },
+    "original_dev_alias": {
+      "records": 300,
+      "questions": 386,
+      "eligible": 354,
+      "skips": 32
+    },
+    "two_context_errors": [
+      {
+        "id": "v34-b-release-board-196-base-01",
+        "split": "train",
+        "error": "ValueError: Complete prompt exceeds context; no truncation permitted",
+        "compiled_tokens": null
+      },
+      {
+        "id": "v34-h-facility-card-007-base-01",
+        "split": "train",
+        "error": "ValueError: Complete prompt exceeds context; no truncation permitted",
+        "compiled_tokens": null
+      }
+    ]
+  },
+  "final_train": {
+    "questions": 1749,
+    "new_train_questions": 96,
+    "known_source_train_subset_within_8192": 63,
+    "new_train_questions_requiring_revalidation": 33,
+    "eligible": 1734,
+    "skipped": 15,
+    "eligible_if_all_new_train_within_8192": 1625,
+    "skip_reasons": {
+      "context_over_32768": 15
+    }
+  },
+  "final_dev": {
+    "path": "aliases/dev.jsonl",
+    "annotations": "aliases/annotations/dev.annotations.jsonl",
+    "split": "dev",
+    "source": "validation.jsonl",
+    "records": 342,
+    "questions": 428,
+    "includes_new_choices": 42,
+    "canonical": false,
+    "invocation": "--dev aliases/dev.jsonl --max-seq-len 32768",
+    "loaded_samples": 424,
+    "skipped_questions": 4,
+    "status": "runtime_verified"
+  },
+  "context_limit_failures": [
+    {
+      "id": "v34-b-release-board-196-base-01",
+      "split": "train",
+      "error": "ValueError: Complete prompt exceeds context; no truncation permitted",
+      "compiled_tokens": null
+    },
+    {
+      "id": "v34-h-facility-card-007-base-01",
+      "split": "train",
+      "error": "ValueError: Complete prompt exceeds context; no truncation permitted",
+      "compiled_tokens": null
+    }
+  ],
+  "max_seq_len_rationale": "A10 24GB 实测 32,768 下峰值 14.14 GiB，train 跳过从 124 降至 15，dev 从 396 增至 424。",
+  "runtime": {
+    "8192": {
+      "train_eligible": 1625,
+      "train_skipped": 124,
+      "dev_loaded": 396,
+      "dev_skipped": 32,
+      "peak_memory_gib": 4.672
+    },
+    "32768": {
+      "train_eligible": 1734,
+      "train_skipped": 15,
+      "dev_loaded": 424,
+      "dev_skipped": 4,
+      "peak_memory_gib": 14.142
+    }
+  },
+  "context_over_32768": 15,
+  "status": "runtime_verified"
+}

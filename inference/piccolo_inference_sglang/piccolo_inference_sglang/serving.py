@@ -12,6 +12,15 @@ from sglang.srt.managers.io_struct import GenerateReqInput
 from .flex_prompt import FlexPromptCompiler, Unsupported
 
 
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate request key")
+        result[key] = value
+    return result
+
+
 class SystemOne:
     def __init__(self, tokenizer_path, model):
         self.model = model
@@ -23,17 +32,21 @@ class SystemOne:
 
     async def handle(self, request: Request):
         try:
-            payload = await request.json()
-        except json.JSONDecodeError:
+            payload = json.loads(await request.body(), object_pairs_hook=unique_object)
+        except ValueError:
             return JSONResponse({"error": "request body must be valid JSON"}, status_code=400)
         if not isinstance(payload, dict) or "state" not in payload:
             return JSONResponse({"error": "request must be an object containing state and questions"}, status_code=400)
+        if set(payload) - {"state", "questions", "model"}:
+            return JSONResponse({"error": "unexpected request field"}, status_code=400)
         questions = payload.get("questions")
         if not isinstance(questions, dict) or not questions:
             return JSONResponse({"error": "questions must contain at least one question"}, status_code=400)
         for question in questions.values():
             if not isinstance(question, dict) or not {"type", "instructions"} <= question.keys():
                 return JSONResponse({"error": "question must contain type and instructions"}, status_code=400)
+            if set(question) - {"type", "instructions", "criteria", "option_order"}:
+                return JSONResponse({"error": "unexpected question field"}, status_code=400)
             if not question["instructions"]:
                 return JSONResponse({"error": "instructions must be non-empty"}, status_code=400)
         try:

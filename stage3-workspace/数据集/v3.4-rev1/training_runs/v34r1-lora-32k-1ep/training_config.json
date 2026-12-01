@@ -1,0 +1,126 @@
+{
+  "model": "/models/Piccolo-0.8B-VL",
+  "train": "stage3-workspace/数据集/v3.4-rev1/train.jsonl",
+  "dev": "stage3-workspace/数据集/v3.4-rev1/aliases/dev.jsonl",
+  "epochs": 1,
+  "lr": 0.0001,
+  "grad_accum": 8,
+  "max_seq_len": 32768,
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "lora_dropout": 0.05,
+  "target_modules": "q_proj,k_proj,v_proj,o_proj,gate_proj,up_proj,down_proj,in_proj_qkv,in_proj_z,in_proj_b,in_proj_a,out_proj",
+  "seed": 42,
+  "train_samples": 1734,
+  "dev_samples": 424,
+  "total_steps": 217,
+  "skipped": [
+    [
+      "v34-b-payable-check-219-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-release-board-196-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-product-research-015-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-product-research-015-base-01",
+      "environment",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-vendor-bid-198-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-runtime-store-218-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-payable-check-099-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-editor-contract-220-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-quality-window-140-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-supply-week-184-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-h-facility-card-007-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-quality-window-033-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-c-quality-window-033-base-01",
+      "evidence",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-vendor-bid-085-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-workstation-cal-217-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ]
+  ],
+  "dev_skipped": [
+    [
+      "v34-b-route-change-112-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-route-change-112-base-01",
+      "risk",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-b-sales-order-217-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ],
+    [
+      "v34-a-editor-contract-227-base-01",
+      "decision",
+      "compile: Complete prompt exceeds context; no truncation permitted"
+    ]
+  ],
+  "final_dev": {
+    "loss": 0.647909,
+    "accuracy": 0.816038,
+    "n": 424
+  },
+  "best_dev": {
+    "accuracy": 0.816038,
+    "step": 200
+  },
+  "seconds": 7337.35
+}

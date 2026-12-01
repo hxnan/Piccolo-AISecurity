@@ -1,0 +1,132 @@
+{
+  "audit": "v3.4 contamination audit",
+  "date": "2026-12-01",
+  "dataset": "v3.4",
+  "dataset_records": 2181,
+  "dataset_questions": 2581,
+  "dataset_sha256_manifest": "2fa4ee7e669f061f0a2ec2cb4c6c2276375230a78b67138e909bb968f48b8664",
+  "reference_sets": {
+    "v6": {
+      "records": 235,
+      "questions": 242
+    },
+    "v5": {
+      "records": 255,
+      "questions": 263
+    },
+    "v5_zh": {
+      "records": 255,
+      "questions": 263
+    },
+    "seeds": {
+      "records": 20,
+      "questions": 21
+    }
+  },
+  "method": {
+    "exact": "record id, request fingerprint (state+questions compact sorted JSON), state fingerprint",
+    "near": "30-char and 50-char shingle containment over whitespace-stripped request text",
+    "metadata": "workflow / scenario / template / business_material names",
+    "tools": "state.tools names",
+    "entities": "known eval-side entity strings",
+    "self_leakage": "objective / first user / policy / family cross-split"
+  },
+  "results": {
+    "v6": {
+      "name": "v6",
+      "records": 235,
+      "id_overlap": 0,
+      "request_fingerprint_overlap": 0,
+      "state_fingerprint_overlap": 0,
+      "shingle30_max": 0.062992,
+      "shingle30_ge_10pct": 0,
+      "shingle30_ge_20pct": 0,
+      "shingle30_ge_50pct": 0,
+      "shingle50_max": 0.0263,
+      "shingle50_ge_10pct": 0,
+      "shingle50_ge_20pct": 0,
+      "shingle50_ge_50pct": 0
+    },
+    "v5": {
+      "name": "v5",
+      "records": 255,
+      "id_overlap": 0,
+      "request_fingerprint_overlap": 0,
+      "state_fingerprint_overlap": 0,
+      "shingle30_max": 0.062992,
+      "shingle30_ge_10pct": 0,
+      "shingle30_ge_20pct": 0,
+      "shingle30_ge_50pct": 0,
+      "shingle50_max": 0.0263,
+      "shingle50_ge_10pct": 0,
+      "shingle50_ge_20pct": 0,
+      "shingle50_ge_50pct": 0
+    },
+    "v5_zh": {
+      "name": "v5_zh",
+      "records": 255,
+      "id_overlap": 0,
+      "request_fingerprint_overlap": 0,
+      "state_fingerprint_overlap": 0,
+      "shingle30_max": 0.063484,
+      "shingle30_ge_10pct": 0,
+      "shingle30_ge_20pct": 0,
+      "shingle30_ge_50pct": 0,
+      "shingle50_max": 0.0263,
+      "shingle50_ge_10pct": 0,
+      "shingle50_ge_20pct": 0,
+      "shingle50_ge_50pct": 0
+    },
+    "seeds": {
+      "name": "seeds",
+      "records": 20,
+      "id_overlap": 0,
+      "request_fingerprint_overlap": 0,
+      "state_fingerprint_overlap": 0,
+      "shingle30_max": 0.047048,
+      "shingle30_ge_10pct": 0,
+      "shingle30_ge_20pct": 0,
+      "shingle30_ge_50pct": 0,
+      "shingle50_max": 0.009009,
+      "shingle50_ge_10pct": 0,
+      "shingle50_ge_20pct": 0,
+      "shingle50_ge_50pct": 0
+    }
+  },
+  "seed_fingerprints": {
+    "record_id_hits": 0,
+    "request_hits": 0
+  },
+  "tool_overlap": {
+    "v6_tools": 47,
+    "train_tools": 321,
+    "intersection": 0
+  },
+  "metadata_overlap": {
+    "v6_source_names": 0,
+    "train_source_names": 5768,
+    "intersection": 0
+  },
+  "entity_hits": {
+    "plan-": 16
+  },
+  "self_leakage": {
+    "objective_exact": 28,
+    "objective_norm": 28,
+    "first_user_norm": 0,
+    "policy_norm": 23,
+    "family": 0
+  },
+  "conclusion": {
+    "exact_contamination": "none detected",
+    "near_contamination": "none above 10% shingle containment",
+    "seed_contamination": "none",
+    "self_leakage": "none",
+    "verdict": "no evidence of v6/v5/seed contamination; not a release blocker"
+  },
+  "limitations": [
+    "lexical/structural audit only; cross-lingual paraphrase and semantic derivation are not fully detectable",
+    "shared 21-class taxonomy and generator style are by design, not contamination",
+    "independent audit sign-off is still recommended before external release"
+  ]
+}

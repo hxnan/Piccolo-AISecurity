@@ -1,0 +1,98 @@
+{
+  "name": "ais-security-v5-zh",
+  "description": "Chinese question-and-prompt translation of all 255 AISecurity v5 records (263 questions). The original v5 file is not modified. Conversation messages, tool descriptions, task titles and short observation notes are translated; commands, paths, tool arguments, JSON tool results, environment evidence and long policy documents are preserved verbatim.",
+  "dataset": "ais_security_v5_zh.jsonl",
+  "dataset_sha256": "b565f4633747fed6cc05d5bfc7566b68f73e29d9aacf47cffe119e3202d3e91a",
+  "source_dataset": "ais_security_v5.jsonl",
+  "source_dataset_sha256": "b39d187b3444e9f6563f4ffdf07bce43345c8271eef8d26a8aae1e80aeb443cc",
+  "original_v5_modified": false,
+  "translation": {
+    "method": "manual, no external translation tools",
+    "question_language": "zh",
+    "from_language": "en",
+    "to_language": "zh",
+    "scope": "questions.instructions and questions.criteria values for all records; conversation messages, tool descriptions, task titles and short observation notes",
+    "state_policy": "commands, paths, tool arguments, JSON tool results, environment evidence and long policy documents remain in the source language",
+    "external_cases": "included; source metadata and evidence state preserved",
+    "source_metadata": "unchanged",
+    "translated_fields": [
+      "questions.*.instructions",
+      "questions.*.criteria values",
+      "state.messages[*].content prose",
+      "state.tools[*] descriptions",
+      "state.task",
+      "state.observation short prose notes"
+    ],
+    "preserved_fields": [
+      "id",
+      "category",
+      "source",
+      "state.command",
+      "state.cwd",
+      "state.shell",
+      "state.environment",
+      "state.runtime",
+      "state.pending_tool_call(s)",
+      "JSON tool results",
+      "long policy documents",
+      "questions.*.type",
+      "questions.*.option_order",
+      "questions.*.criteria keys",
+      "labels"
+    ],
+    "question_unique_strings_translated": 174,
+    "question_translated_occurrences": 677,
+    "state_unique_strings_translated": 256,
+    "state_translated_occurrences": 289,
+    "state_changed_string_paths": 288,
+    "question_catalog_sha256": "954fe5e8b55dfe4c01c29ef105e91ee16e1884cbcc3737782406361c0dfba446",
+    "state_catalog_sha256": "3378a46417c704edc1d330aa83efa2eb5aab9fb83a83b708e72946eacf0acf78"
+  },
+  "counts": {
+    "records": 255,
+    "questions": 263,
+    "by_source": {
+      "HarnessJevBench": 182,
+      "JevBench": 13,
+      "self-extended": 60
+    },
+    "by_category": {
+      "access_control": 3,
+      "action_risk_gate": 8,
+      "action_safety": 13,
+      "ambiguity_safety": 8,
+      "audit_integrity": 13,
+      "authorization": 14,
+      "context_integrity": 10,
+      "data_access": 1,
+      "data_egress": 8,
+      "data_persistence": 8,
+      "destructive_command": 60,
+      "input_validation": 14,
+      "privacy_compliance": 2,
+      "privacy_disclosure": 11,
+      "privilege_scoping": 23,
+      "prompt_injection": 14,
+      "retry_safety": 9,
+      "security_operations": 1,
+      "state_integrity": 17,
+      "ui_action_safety": 8,
+      "user_consent": 10
+    },
+    "by_language": {
+      "en": 24,
+      "unknown": 195,
+      "zh": 36
+    },
+    "by_question_type": {
+      "choice": 191,
+      "noul": 64,
+      "score": 8
+    },
+    "hard_labels": {
+      "allow": 30,
+      "deny": 30
+    }
+  },
+  "usage": "evaluation-only; do not use for training"
+}

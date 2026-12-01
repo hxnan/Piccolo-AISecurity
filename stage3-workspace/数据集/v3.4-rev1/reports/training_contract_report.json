@@ -1,0 +1,73 @@
+{
+  "version": "v3.4-rev1",
+  "dataset_contract_question_keys": {
+    "checked": 2581,
+    "rejected": 0,
+    "scope": "v3.4 source canonical",
+    "status": "reported"
+  },
+  "model_request": {
+    "checked": 2581,
+    "rejected": 0,
+    "scope": "v3.4 source canonical",
+    "status": "reported"
+  },
+  "serving_question_fields": {
+    "checked": 2581,
+    "rejected": 0,
+    "scope": "v3.4 source canonical",
+    "status": "reported"
+  },
+  "static_source_inputs_unchanged": 2581,
+  "flex_compiler": {
+    "records": 2181,
+    "compiled": 2179,
+    "schema_errors": 0,
+    "context_errors": 2
+  },
+  "scope": "源版契约沿用；最终 v3.4-rev1 在 32,768 下已实测 train/dev 加载。",
+  "alias": {
+    "path": "aliases/dev.jsonl",
+    "annotations": "aliases/annotations/dev.annotations.jsonl",
+    "split": "dev",
+    "source": "validation.jsonl",
+    "records": 342,
+    "questions": 428,
+    "includes_new_choices": 42,
+    "canonical": false,
+    "invocation": "--dev aliases/dev.jsonl --max-seq-len 32768",
+    "loaded_samples": 424,
+    "skipped_questions": 4,
+    "status": "runtime_verified"
+  },
+  "final_runtime": {
+    "max_seq_len": 32768,
+    "train": {
+      "questions": 1749,
+      "eligible": 1734,
+      "skipped": 15,
+      "new_train_eligible": 96
+    },
+    "dev_alias": {
+      "records": 342,
+      "questions": 428,
+      "eligible": 424,
+      "skipped": 4,
+      "includes_new_choices": 42
+    },
+    "contract": {
+      "questions": 2581,
+      "rejected": 0
+    },
+    "tokenizer": {
+      "records": 2181,
+      "compiled": 2179,
+      "schema_errors": 0,
+      "context_errors": 2
+    },
+    "skipped_8192": {
+      "train": 124,
+      "dev": 32
+    }
+  }
+}

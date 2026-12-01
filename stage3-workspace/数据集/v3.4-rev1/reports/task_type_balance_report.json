@@ -1,0 +1,47 @@
+{
+  "version": "v3.4-rev1",
+  "record_unit": "canonical 主问题记录",
+  "decision": {
+    "definition": "主问题为 choice，且全部候选键属于 ALLOW / DENY / DEFER。",
+    "records": 1010,
+    "defer": 164,
+    "deny": 413,
+    "allow": 433,
+    "allow_deny_ratio": 1.0484261501210654,
+    "acceptance_range": [
+      0.95,
+      1.05
+    ],
+    "status": "passed"
+  },
+  "selection": {
+    "definition": "SCOPED_CANDIDATE_SELECTION 主问题，候选 ID 或 DEFER。",
+    "records": 400,
+    "allow": 320,
+    "defer": 80,
+    "inherited": {
+      "records": 220,
+      "allow": 176,
+      "defer": 44
+    },
+    "added": {
+      "records": 180,
+      "allow": 144,
+      "defer": 36
+    },
+    "acceptance_subset": "added",
+    "acceptance_outcomes": {
+      "allow": 144,
+      "defer": 36
+    }
+  },
+  "other": {
+    "records": 771,
+    "definition": "评分、布尔或其他语义标签族等未纳入上述两个定义的主问题。"
+  },
+  "total": {
+    "records": 2181,
+    "questions": 2581
+  },
+  "note": "决策子集按显式三态选项定义。新增实体选择单列 144 allow、36 defer。旧选择题另列。"
+}

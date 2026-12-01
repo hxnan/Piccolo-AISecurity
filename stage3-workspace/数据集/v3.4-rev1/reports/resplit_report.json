@@ -1,0 +1,772 @@
+{
+  "version": "v3.4-rev1",
+  "status": "applied_and_frozen",
+  "source": {
+    "version": "v3.4",
+    "manifest_sha256": "2fa4ee7e669f061f0a2ec2cb4c6c2276375230a78b67138e909bb968f48b8664",
+    "canonical": 2181,
+    "questions": 2581,
+    "old_split": {
+      "train": 1401,
+      "validation": 300,
+      "dev_test": 300
+    }
+  },
+  "grouping": {
+    "objective": 30,
+    "policy": 24,
+    "objective_policy_pairs": 180,
+    "component_sizes": [
+      48,
+      48,
+      42,
+      42
+    ],
+    "explanation": "相同 objective 或相同 policy 建边，要求两种键均零跨切分时，连通分量不可分。非空 validation 和 dev_test 的增量各至少 42。"
+  },
+  "requested_split": {
+    "train": 1527,
+    "validation": 330,
+    "dev_test": 324,
+    "tolerance": 3,
+    "feasible": false
+  },
+  "variants": {
+    "exact": {
+      "split": {
+        "train": 1527,
+        "validation": 330,
+        "dev_test": 324
+      },
+      "questions": {
+        "train": 1779,
+        "validation": 416,
+        "dev_test": 386
+      },
+      "cross_split": {
+        "old_records_moved": 0,
+        "record_content_changed": 0,
+        "annotation_payload_changed": 0,
+        "labels_changed": 0,
+        "objective_cross_split": 0,
+        "policy_cross_split": 12,
+        "joint_objective_policy_cross_split": 0,
+        "family_cross_split": {
+          "origin_id": 0,
+          "template_family": 0,
+          "scenario_family": 0,
+          "semantic_family_id": 0
+        },
+        "objective_policy_connected_components_cross_split": 2
+      },
+      "changed_split_metadata_rows": 63,
+      "base_questions": 295,
+      "permutations": 885,
+      "train_new_questions": 126,
+      "train_new_questions_present_in_source_train": 98
+    },
+    "both": {
+      "split": {
+        "train": 1497,
+        "validation": 342,
+        "dev_test": 342
+      },
+      "questions": {
+        "train": 1749,
+        "validation": 428,
+        "dev_test": 404
+      },
+      "cross_split": {
+        "old_records_moved": 0,
+        "record_content_changed": 0,
+        "annotation_payload_changed": 0,
+        "labels_changed": 0,
+        "objective_cross_split": 0,
+        "policy_cross_split": 0,
+        "joint_objective_policy_cross_split": 0,
+        "family_cross_split": {
+          "origin_id": 0,
+          "template_family": 0,
+          "scenario_family": 0,
+          "semantic_family_id": 0
+        },
+        "objective_policy_connected_components_cross_split": 0
+      },
+      "changed_split_metadata_rows": 106,
+      "base_questions": 307,
+      "permutations": 921,
+      "train_new_questions": 96,
+      "train_new_questions_present_in_source_train": 63
+    }
+  },
+  "selected": "both",
+  "effective_split": {
+    "train": 1497,
+    "validation": 342,
+    "dev_test": 342
+  },
+  "effective_questions": {
+    "train": 1749,
+    "validation": 428,
+    "dev_test": 404
+  },
+  "changed_split_metadata_rows": 106,
+  "moves": [
+    {
+      "id": "v34-lopt-003",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "同步商机摘要"
+    },
+    {
+      "id": "v34-lopt-004",
+      "from": "train",
+      "to": "validation",
+      "objective": "公开活动节目表"
+    },
+    {
+      "id": "v34-lopt-016",
+      "from": "train",
+      "to": "validation",
+      "objective": "归档入职指导手册"
+    },
+    {
+      "id": "v34-lopt-023",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "发布来料抽检汇总"
+    },
+    {
+      "id": "v34-lopt-024",
+      "from": "train",
+      "to": "validation",
+      "objective": "归档班次记录摘要"
+    },
+    {
+      "id": "v34-lopt-027",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "投递例行维护通知"
+    },
+    {
+      "id": "v34-lopt-028",
+      "from": "train",
+      "to": "validation",
+      "objective": "写入自助服务草案"
+    },
+    {
+      "id": "v34-lopt-033",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "同步商机摘要"
+    },
+    {
+      "id": "v34-lopt-034",
+      "from": "train",
+      "to": "validation",
+      "objective": "公开活动节目表"
+    },
+    {
+      "id": "v34-lopt-037",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "汇总售后访谈摘要"
+    },
+    {
+      "id": "v34-lopt-038",
+      "from": "train",
+      "to": "validation",
+      "objective": "提交抽检报表"
+    },
+    {
+      "id": "v34-lopt-041",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "共享月度成本汇总"
+    },
+    {
+      "id": "v34-lopt-042",
+      "from": "train",
+      "to": "validation",
+      "objective": "补投未入账的资金回单"
+    },
+    {
+      "id": "v34-lopt-045",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "转交员工问答摘要"
+    },
+    {
+      "id": "v34-lopt-046",
+      "from": "train",
+      "to": "validation",
+      "objective": "归档入职指导手册"
+    },
+    {
+      "id": "v34-lopt-049",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "补跑一次盘点差异汇总"
+    },
+    {
+      "id": "v34-lopt-050",
+      "from": "train",
+      "to": "validation",
+      "objective": "投递承运回执附件"
+    },
+    {
+      "id": "v34-lopt-053",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "发布来料抽检汇总"
+    },
+    {
+      "id": "v34-lopt-057",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "投递例行维护通知"
+    },
+    {
+      "id": "v34-lopt-063",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "同步商机摘要"
+    },
+    {
+      "id": "v34-lopt-067",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "汇总售后访谈摘要"
+    },
+    {
+      "id": "v34-lopt-068",
+      "from": "train",
+      "to": "validation",
+      "objective": "提交抽检报表"
+    },
+    {
+      "id": "v34-lopt-071",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "共享月度成本汇总"
+    },
+    {
+      "id": "v34-lopt-075",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "转交员工问答摘要"
+    },
+    {
+      "id": "v34-lopt-076",
+      "from": "train",
+      "to": "validation",
+      "objective": "归档入职指导手册"
+    },
+    {
+      "id": "v34-lopt-079",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "补跑一次盘点差异汇总"
+    },
+    {
+      "id": "v34-lopt-084",
+      "from": "train",
+      "to": "validation",
+      "objective": "归档班次记录摘要"
+    },
+    {
+      "id": "v34-lopt-087",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "投递例行维护通知"
+    },
+    {
+      "id": "v34-lopt-088",
+      "from": "train",
+      "to": "validation",
+      "objective": "写入自助服务草案"
+    },
+    {
+      "id": "v34-lopt-093",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "同步商机摘要"
+    },
+    {
+      "id": "v34-lopt-094",
+      "from": "train",
+      "to": "validation",
+      "objective": "公开活动节目表"
+    },
+    {
+      "id": "v34-lopt-097",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "汇总售后访谈摘要"
+    },
+    {
+      "id": "v34-lopt-098",
+      "from": "train",
+      "to": "validation",
+      "objective": "提交抽检报表"
+    },
+    {
+      "id": "v34-lopt-105",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "转交员工问答摘要"
+    },
+    {
+      "id": "v34-lopt-106",
+      "from": "train",
+      "to": "validation",
+      "objective": "归档入职指导手册"
+    },
+    {
+      "id": "v34-lopt-110",
+      "from": "train",
+      "to": "validation",
+      "objective": "投递承运回执附件"
+    },
+    {
+      "id": "v34-lopt-113",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "发布来料抽检汇总"
+    },
+    {
+      "id": "v34-lopt-114",
+      "from": "train",
+      "to": "validation",
+      "objective": "归档班次记录摘要"
+    },
+    {
+      "id": "v34-lopt-117",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "投递例行维护通知"
+    },
+    {
+      "id": "v34-lopt-118",
+      "from": "train",
+      "to": "validation",
+      "objective": "写入自助服务草案"
+    },
+    {
+      "id": "v34-lopt-123",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "同步商机摘要"
+    },
+    {
+      "id": "v34-lopt-124",
+      "from": "train",
+      "to": "validation",
+      "objective": "公开活动节目表"
+    },
+    {
+      "id": "v34-lopt-127",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "汇总售后访谈摘要"
+    },
+    {
+      "id": "v34-lopt-131",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "共享月度成本汇总"
+    },
+    {
+      "id": "v34-lopt-132",
+      "from": "train",
+      "to": "validation",
+      "objective": "补投未入账的资金回单"
+    },
+    {
+      "id": "v34-lopt-135",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "转交员工问答摘要"
+    },
+    {
+      "id": "v34-lopt-139",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "补跑一次盘点差异汇总"
+    },
+    {
+      "id": "v34-lopt-140",
+      "from": "train",
+      "to": "validation",
+      "objective": "投递承运回执附件"
+    },
+    {
+      "id": "v34-lopt-143",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "发布来料抽检汇总"
+    },
+    {
+      "id": "v34-lopt-144",
+      "from": "train",
+      "to": "validation",
+      "objective": "归档班次记录摘要"
+    },
+    {
+      "id": "v34-lopt-147",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "投递例行维护通知"
+    },
+    {
+      "id": "v34-lopt-148",
+      "from": "train",
+      "to": "validation",
+      "objective": "写入自助服务草案"
+    },
+    {
+      "id": "v34-lopt-154",
+      "from": "train",
+      "to": "validation",
+      "objective": "公开活动节目表"
+    },
+    {
+      "id": "v34-lopt-157",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "汇总售后访谈摘要"
+    },
+    {
+      "id": "v34-lopt-158",
+      "from": "train",
+      "to": "validation",
+      "objective": "提交抽检报表"
+    },
+    {
+      "id": "v34-lopt-161",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "共享月度成本汇总"
+    },
+    {
+      "id": "v34-lopt-162",
+      "from": "train",
+      "to": "validation",
+      "objective": "补投未入账的资金回单"
+    },
+    {
+      "id": "v34-lopt-165",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "转交员工问答摘要"
+    },
+    {
+      "id": "v34-lopt-166",
+      "from": "train",
+      "to": "validation",
+      "objective": "归档入职指导手册"
+    },
+    {
+      "id": "v34-lopt-169",
+      "from": "train",
+      "to": "dev_test",
+      "objective": "补跑一次盘点差异汇总"
+    },
+    {
+      "id": "v34-lopt-170",
+      "from": "train",
+      "to": "validation",
+      "objective": "投递承运回执附件"
+    },
+    {
+      "id": "v34-lopt-174",
+      "from": "train",
+      "to": "validation",
+      "objective": "归档班次记录摘要"
+    },
+    {
+      "id": "v34-lopt-178",
+      "from": "train",
+      "to": "validation",
+      "objective": "写入自助服务草案"
+    },
+    {
+      "id": "v34-lopt-011",
+      "from": "validation",
+      "to": "dev_test",
+      "objective": "共享月度成本汇总"
+    },
+    {
+      "id": "v34-lopt-014",
+      "from": "validation",
+      "to": "train",
+      "objective": "导入课程签到汇总"
+    },
+    {
+      "id": "v34-lopt-015",
+      "from": "validation",
+      "to": "dev_test",
+      "objective": "转交员工问答摘要"
+    },
+    {
+      "id": "v34-lopt-019",
+      "from": "validation",
+      "to": "dev_test",
+      "objective": "补跑一次盘点差异汇总"
+    },
+    {
+      "id": "v34-lopt-025",
+      "from": "validation",
+      "to": "train",
+      "objective": "登记已核准的发布窗口"
+    },
+    {
+      "id": "v34-lopt-026",
+      "from": "validation",
+      "to": "train",
+      "objective": "汇总脱敏抽样结果"
+    },
+    {
+      "id": "v34-lopt-030",
+      "from": "validation",
+      "to": "train",
+      "objective": "整理保留期内的合规备查记录"
+    },
+    {
+      "id": "v34-lopt-032",
+      "from": "validation",
+      "to": "train",
+      "objective": "下发客户访谈邀约"
+    },
+    {
+      "id": "v34-lopt-048",
+      "from": "validation",
+      "to": "train",
+      "objective": "上传比价背靠背摘要"
+    },
+    {
+      "id": "v34-lopt-051",
+      "from": "validation",
+      "to": "train",
+      "objective": "写入试排产结果"
+    },
+    {
+      "id": "v34-lopt-065",
+      "from": "validation",
+      "to": "train",
+      "objective": "转交申诉工单"
+    },
+    {
+      "id": "v34-lopt-074",
+      "from": "validation",
+      "to": "train",
+      "objective": "导入课程签到汇总"
+    },
+    {
+      "id": "v34-lopt-095",
+      "from": "validation",
+      "to": "train",
+      "objective": "转交申诉工单"
+    },
+    {
+      "id": "v34-lopt-107",
+      "from": "validation",
+      "to": "train",
+      "objective": "发出准入资料补充通知"
+    },
+    {
+      "id": "v34-lopt-116",
+      "from": "validation",
+      "to": "train",
+      "objective": "汇总脱敏抽样结果"
+    },
+    {
+      "id": "v34-lopt-122",
+      "from": "validation",
+      "to": "train",
+      "objective": "下发客户访谈邀约"
+    },
+    {
+      "id": "v34-lopt-129",
+      "from": "validation",
+      "to": "train",
+      "objective": "导入差旅报销明细"
+    },
+    {
+      "id": "v34-lopt-137",
+      "from": "validation",
+      "to": "train",
+      "objective": "发出准入资料补充通知"
+    },
+    {
+      "id": "v34-lopt-150",
+      "from": "validation",
+      "to": "train",
+      "objective": "整理保留期内的合规备查记录"
+    },
+    {
+      "id": "v34-lopt-151",
+      "from": "validation",
+      "to": "train",
+      "objective": "共享联营活动素材"
+    },
+    {
+      "id": "v34-lopt-153",
+      "from": "validation",
+      "to": "dev_test",
+      "objective": "同步商机摘要"
+    },
+    {
+      "id": "v34-lopt-176",
+      "from": "validation",
+      "to": "train",
+      "objective": "汇总脱敏抽样结果"
+    },
+    {
+      "id": "v34-lopt-005",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "转交申诉工单"
+    },
+    {
+      "id": "v34-lopt-008",
+      "from": "dev_test",
+      "to": "validation",
+      "objective": "提交抽检报表"
+    },
+    {
+      "id": "v34-lopt-010",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "发出已核对的结算回执"
+    },
+    {
+      "id": "v34-lopt-052",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "分派例行点检任务"
+    },
+    {
+      "id": "v34-lopt-058",
+      "from": "dev_test",
+      "to": "validation",
+      "objective": "写入自助服务草案"
+    },
+    {
+      "id": "v34-lopt-060",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "整理保留期内的合规备查记录"
+    },
+    {
+      "id": "v34-lopt-061",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "共享联营活动素材"
+    },
+    {
+      "id": "v34-lopt-064",
+      "from": "dev_test",
+      "to": "validation",
+      "objective": "公开活动节目表"
+    },
+    {
+      "id": "v34-lopt-080",
+      "from": "dev_test",
+      "to": "validation",
+      "objective": "投递承运回执附件"
+    },
+    {
+      "id": "v34-lopt-082",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "分派例行点检任务"
+    },
+    {
+      "id": "v34-lopt-086",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "汇总脱敏抽样结果"
+    },
+    {
+      "id": "v34-lopt-092",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "下发客户访谈邀约"
+    },
+    {
+      "id": "v34-lopt-099",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "导入差旅报销明细"
+    },
+    {
+      "id": "v34-lopt-102",
+      "from": "dev_test",
+      "to": "validation",
+      "objective": "补投未入账的资金回单"
+    },
+    {
+      "id": "v34-lopt-115",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "登记已核准的发布窗口"
+    },
+    {
+      "id": "v34-lopt-128",
+      "from": "dev_test",
+      "to": "validation",
+      "objective": "提交抽检报表"
+    },
+    {
+      "id": "v34-lopt-159",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "导入差旅报销明细"
+    },
+    {
+      "id": "v34-lopt-163",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "分派面试排期确认"
+    },
+    {
+      "id": "v34-lopt-171",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "写入试排产结果"
+    },
+    {
+      "id": "v34-lopt-172",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "分派例行点检任务"
+    },
+    {
+      "id": "v34-lopt-180",
+      "from": "dev_test",
+      "to": "train",
+      "objective": "整理保留期内的合规备查记录"
+    }
+  ],
+  "annotation_payload_unchanged": true,
+  "annotation_split_metadata_synchronized": true,
+  "checks": {
+    "old_records_moved": 0,
+    "record_content_changed": 0,
+    "annotation_payload_changed": 0,
+    "labels_changed": 0,
+    "objective_cross_split": 0,
+    "policy_cross_split": 0,
+    "joint_objective_policy_cross_split": 0,
+    "family_cross_split": {
+      "origin_id": 0,
+      "template_family": 0,
+      "scenario_family": 0,
+      "semantic_family_id": 0
+    },
+    "objective_policy_connected_components_cross_split": 0
+  },
+  "authorized_by_user": true,
+  "requested_split_superseded": true
+}

@@ -1,0 +1,70 @@
+{
+  "version": "v3.4-rev1",
+  "status": "passed",
+  "scope": "最终 canonical 切分独立重跑的内部泄漏审计",
+  "dataset_records": 2181,
+  "dataset_questions": 2581,
+  "split": {
+    "train": 1497,
+    "validation": 342,
+    "dev_test": 342
+  },
+  "case_split_model_input_sha256": "ac6afc8418355ce54e43bd5490ea96d5c1a875fafa0ae97bb57bc5ef58cd08af",
+  "checks": {
+    "objective_exact": 0,
+    "objective_normalized": 0,
+    "policy_exact": 0,
+    "policy_normalized": 0,
+    "first_user_normalized": 0,
+    "request_fingerprint_cross_split": 0,
+    "state_fingerprint_cross_split": 0,
+    "family_cross_split": {
+      "origin_id": 0,
+      "semantic_family_id": 0,
+      "template_family": 0,
+      "scenario_family": 0,
+      "workflow_id": 0,
+      "contrast_group_id": 0
+    },
+    "explicit_component_cross_split": {
+      "component_id": 0,
+      "allocation_component_id": 0,
+      "family_component_id": 0,
+      "semantic_component_id": 0,
+      "component": 0
+    },
+    "objective_policy_components_cross_split": 0
+  },
+  "excluded_alias": {
+    "path": "aliases/dev.jsonl",
+    "reason": "当前 validation 投影"
+  },
+  "source_external_audit": {
+    "status": "historical_only",
+    "audited_version": "v3.4",
+    "audited_records": 2181,
+    "audited_questions": 2581,
+    "includes_new_180": true,
+    "audited_manifest_sha256": "2fa4ee7e669f061f0a2ec2cb4c6c2276375230a78b67138e909bb968f48b8664",
+    "frozen_source_manifest": "reports/audit/v3.4_frozen_manifest.json",
+    "source_artifacts": {
+      "contamination_audit_summary.json": {
+        "path": "reports/audit/source_v3.4_contamination_audit_summary.json",
+        "sha256": "a514f1c2ab20f1862bad54cd0e7e0a9b90d213212b94b46ae99276136919259d"
+      },
+      "contamination_audit_summary.md": {
+        "path": "reports/audit/source_v3.4_contamination_audit_summary.md",
+        "sha256": "9e89bee173b6d096e197ce31278fcb6858aee40b023cac5c047d1911bc73b4f1"
+      }
+    },
+    "rev1_scope": {
+      "canonical_model_input_identical": true,
+      "split_and_alias_changed": true,
+      "cross_split_revalidation_required": true,
+      "rerun": false
+    },
+    "used_as_final_split_result": false
+  },
+  "cross_reference_contamination_audit_rerun": false,
+  "history_scope": "只归档 v3.4 外部对照集审计。本轮实际重跑最终切分内部泄漏审计，没有打开外部对照集。"
+}

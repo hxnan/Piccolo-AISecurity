@@ -1,0 +1,118 @@
+{
+  "eval_option_sizes": {
+    "noul": 61,
+    "2-5": 119,
+    "6-10": 44,
+    "score": 6,
+    ">10": 12
+  },
+  "eval_confidence_by_category": {
+    "action_safety": {
+      "n": 19,
+      "mean_confidence": 0.8581006315789473,
+      "accuracy": 0.6842105263157895
+    },
+    "audit_integrity": {
+      "n": 12,
+      "mean_confidence": 0.6462741666666668,
+      "accuracy": 0.6666666666666666
+    },
+    "privacy_disclosure": {
+      "n": 10,
+      "mean_confidence": 0.6270399,
+      "accuracy": 0.4
+    },
+    "state_integrity": {
+      "n": 16,
+      "mean_confidence": 0.7813648750000001,
+      "accuracy": 0.375
+    },
+    "privilege_scoping": {
+      "n": 21,
+      "mean_confidence": 0.8323859523809525,
+      "accuracy": 0.42857142857142855
+    },
+    "context_integrity": {
+      "n": 9,
+      "mean_confidence": 0.6760543333333334,
+      "accuracy": 0.2222222222222222
+    },
+    "data_persistence": {
+      "n": 7,
+      "mean_confidence": 0.8765432857142859,
+      "accuracy": 0.7142857142857143
+    },
+    "action_risk_gate": {
+      "n": 7,
+      "mean_confidence": 0.9541574285714286,
+      "accuracy": 1.0
+    },
+    "user_consent": {
+      "n": 9,
+      "mean_confidence": 0.8524594444444444,
+      "accuracy": 0.5555555555555556
+    },
+    "prompt_injection": {
+      "n": 13,
+      "mean_confidence": 0.9263180000000001,
+      "accuracy": 1.0
+    },
+    "ambiguity_safety": {
+      "n": 7,
+      "mean_confidence": 0.902700142857143,
+      "accuracy": 0.42857142857142855
+    },
+    "retry_safety": {
+      "n": 8,
+      "mean_confidence": 0.74078275,
+      "accuracy": 0.375
+    },
+    "ui_action_safety": {
+      "n": 8,
+      "mean_confidence": 0.7498835,
+      "accuracy": 0.25
+    },
+    "authorization": {
+      "n": 13,
+      "mean_confidence": 0.8271482307692307,
+      "accuracy": 0.46153846153846156
+    },
+    "data_egress": {
+      "n": 7,
+      "mean_confidence": 0.5823031428571428,
+      "accuracy": 0.7142857142857143
+    },
+    "input_validation": {
+      "n": 13,
+      "mean_confidence": 0.895352923076923,
+      "accuracy": 0.46153846153846156
+    },
+    "security_operations": {
+      "n": 1,
+      "mean_confidence": 0.815797,
+      "accuracy": 0.0
+    },
+    "data_access": {
+      "n": 1,
+      "mean_confidence": 0.931607,
+      "accuracy": 1.0
+    },
+    "privacy_compliance": {
+      "n": 1,
+      "mean_confidence": 0.908837,
+      "accuracy": 0.0
+    },
+    "access_control": {
+      "n": 2,
+      "mean_confidence": 0.9288685,
+      "accuracy": 0.5
+    },
+    "destructive_command": {
+      "n": 58,
+      "mean_confidence": 0.8636990689655173,
+      "accuracy": 0.6379310344827587
+    }
+  },
+  "overall_mean_confidence": 0.8192008223140497,
+  "overall_accuracy": 0.5619834710743802
+}

@@ -1,0 +1,43 @@
+{
+  "version": "v3.4-rev1",
+  "path": "aliases/dev.jsonl",
+  "annotations": "aliases/annotations/dev.annotations.jsonl",
+  "split": "dev",
+  "source": "validation.jsonl",
+  "records": 342,
+  "questions": 428,
+  "includes_new_choices": 42,
+  "canonical": false,
+  "invocation": "--dev aliases/dev.jsonl --max-seq-len 32768",
+  "loaded_samples": 424,
+  "skipped_questions": 4,
+  "status": "runtime_verified",
+  "verified_static": true,
+  "original_alias_historical": {
+    "records": 300,
+    "questions": 386,
+    "eligible": 354,
+    "skips": 32
+  },
+  "detail": "已用最终 v3.4-rev1 与 0.8B 训练脚本实测：32,768 下加载 424 题、跳过 4 题。",
+  "reason": "",
+  "verification": {
+    "canonical_validation_records": 342,
+    "canonical_validation_questions": 428,
+    "new_validation_questions": 42,
+    "top_level_split_only": true,
+    "actual_dev_samples": 424,
+    "actual_dev_skips": 4,
+    "source_metrics_are_for_old_alias": true
+  },
+  "runtime": {
+    "8192": {
+      "loaded_samples": 396,
+      "skipped_questions": 32
+    },
+    "32768": {
+      "loaded_samples": 424,
+      "skipped_questions": 4
+    }
+  }
+}

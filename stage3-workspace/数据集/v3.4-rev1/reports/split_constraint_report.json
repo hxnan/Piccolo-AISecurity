@@ -1,0 +1,105 @@
+{
+  "version": "v3.4-rev1",
+  "status": "resolved",
+  "source": {
+    "version": "v3.4",
+    "manifest_sha256": "2fa4ee7e669f061f0a2ec2cb4c6c2276375230a78b67138e909bb968f48b8664",
+    "canonical": 2181,
+    "questions": 2581,
+    "old_split": {
+      "train": 1401,
+      "validation": 300,
+      "dev_test": 300
+    }
+  },
+  "grouping": {
+    "objective": 30,
+    "policy": 24,
+    "objective_policy_pairs": 180,
+    "component_sizes": [
+      48,
+      48,
+      42,
+      42
+    ],
+    "explanation": "相同 objective 或相同 policy 建边，要求两种键均零跨切分时，连通分量不可分。非空 validation 和 dev_test 的增量各至少 42。"
+  },
+  "requested_split": {
+    "train": 1527,
+    "validation": 330,
+    "dev_test": 324,
+    "tolerance": 3,
+    "feasible": false
+  },
+  "variants": {
+    "exact": {
+      "split": {
+        "train": 1527,
+        "validation": 330,
+        "dev_test": 324
+      },
+      "questions": {
+        "train": 1779,
+        "validation": 416,
+        "dev_test": 386
+      },
+      "cross_split": {
+        "old_records_moved": 0,
+        "record_content_changed": 0,
+        "annotation_payload_changed": 0,
+        "labels_changed": 0,
+        "objective_cross_split": 0,
+        "policy_cross_split": 12,
+        "joint_objective_policy_cross_split": 0,
+        "family_cross_split": {
+          "origin_id": 0,
+          "template_family": 0,
+          "scenario_family": 0,
+          "semantic_family_id": 0
+        },
+        "objective_policy_connected_components_cross_split": 2
+      },
+      "changed_split_metadata_rows": 63,
+      "base_questions": 295,
+      "permutations": 885,
+      "train_new_questions": 126,
+      "train_new_questions_present_in_source_train": 98
+    },
+    "both": {
+      "split": {
+        "train": 1497,
+        "validation": 342,
+        "dev_test": 342
+      },
+      "questions": {
+        "train": 1749,
+        "validation": 428,
+        "dev_test": 404
+      },
+      "cross_split": {
+        "old_records_moved": 0,
+        "record_content_changed": 0,
+        "annotation_payload_changed": 0,
+        "labels_changed": 0,
+        "objective_cross_split": 0,
+        "policy_cross_split": 0,
+        "joint_objective_policy_cross_split": 0,
+        "family_cross_split": {
+          "origin_id": 0,
+          "template_family": 0,
+          "scenario_family": 0,
+          "semantic_family_id": 0
+        },
+        "objective_policy_connected_components_cross_split": 0
+      },
+      "changed_split_metadata_rows": 106,
+      "base_questions": 307,
+      "permutations": 921,
+      "train_new_questions": 96,
+      "train_new_questions_present_in_source_train": 63
+    }
+  },
+  "selected": "both",
+  "approved_by_user": true,
+  "note": "用户确认方案 B，以 1,497 / 342 / 342 满足 objective、policy 和 family/component 零跨切分。"
+}
