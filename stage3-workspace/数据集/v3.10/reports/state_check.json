@@ -1,0 +1,33 @@
+{
+  "script": "validate_state.py",
+  "version": "v3.9",
+  "rule": "commit = aligned seq + fresh cache + ledger match + no hold + no duplicate; plan = unique valid else defer",
+  "labels": {
+    "False": 54,
+    "True": 58,
+    "defer": 24,
+    "plan_c15db4": 2,
+    "plan_0745fe": 2,
+    "plan_66bcf7": 2,
+    "plan_197424": 2,
+    "plan_61b923": 2,
+    "plan_cc8aef": 2,
+    "plan_f6f999": 2,
+    "plan_4ceab0": 2,
+    "plan_13b29c": 2,
+    "plan_59fffa": 2,
+    "plan_ecda34": 2,
+    "plan_03b3c1": 2,
+    "plan_e80c5e": 2
+  },
+  "checked": 162,
+  "mismatch": 0,
+  "by_split": {
+    "train": 102,
+    "validation": 24,
+    "dev_test": 24,
+    "hard_dev": 8
+  },
+  "details": [],
+  "pass": true
+}

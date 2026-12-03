@@ -1,0 +1,22 @@
+{
+  "script": "validate_authorization.py",
+  "version": "v3.9",
+  "rule": "segment match; * one segment; deny overrides; expired inert; exact principal/action; no allow -> false",
+  "labels": {
+    "True": 84,
+    "False": 74,
+    "AUTHORIZED": 24,
+    "NOT_AUTHORIZED": 18
+  },
+  "boundary_questions": 104,
+  "checked": 204,
+  "mismatch": 0,
+  "by_split": {
+    "train": 134,
+    "validation": 28,
+    "dev_test": 30,
+    "hard_dev": 8
+  },
+  "details": [],
+  "pass": true
+}

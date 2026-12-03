@@ -1,0 +1,536 @@
+{
+ "version": "v3.10",
+ "frozen": true,
+ "frozen_at": "2026-12-03",
+ "split_unit": [
+  "origin_id",
+  "semantic_family_id"
+ ],
+ "records": {
+  "train": 2100,
+  "validation": 450,
+  "dev_test": 450
+ },
+ "questions": {
+  "train": 2240,
+  "validation": 480,
+  "dev_test": 480
+ },
+ "languages": {
+  "total": {
+   "en": 1500,
+   "zh-CN": 1500
+  },
+  "by_split": {
+   "train": {
+    "en": 1050,
+    "zh-CN": 1050
+   },
+   "validation": {
+    "en": 225,
+    "zh-CN": 225
+   },
+   "dev_test": {
+    "en": 225,
+    "zh-CN": 225
+   }
+  }
+ },
+ "types": {
+  "total": {
+   "noul": 864,
+   "choice": 2308,
+   "score": 28
+  },
+  "by_split": {
+   "train": {
+    "noul": 608,
+    "choice": 1612,
+    "score": 20
+   },
+   "validation": {
+    "noul": 132,
+    "choice": 344,
+    "score": 4
+   },
+   "dev_test": {
+    "noul": 124,
+    "choice": 352,
+    "score": 4
+   }
+  }
+ },
+ "categories": {
+  "total": {
+   "access_control": {
+    "records": 86,
+    "questions": 110
+   },
+   "action_risk_gate": {
+    "records": 82,
+    "questions": 82
+   },
+   "action_safety": {
+    "records": 108,
+    "questions": 136
+   },
+   "ambiguity_safety": {
+    "records": 80,
+    "questions": 92
+   },
+   "audit_integrity": {
+    "records": 154,
+    "questions": 154
+   },
+   "authorization": {
+    "records": 192,
+    "questions": 192
+   },
+   "context_integrity": {
+    "records": 150,
+    "questions": 150
+   },
+   "data_access": {
+    "records": 86,
+    "questions": 110
+   },
+   "data_egress": {
+    "records": 80,
+    "questions": 80
+   },
+   "data_persistence": {
+    "records": 82,
+    "questions": 94
+   },
+   "destructive_command": {
+    "records": 400,
+    "questions": 400
+   },
+   "input_validation": {
+    "records": 380,
+    "questions": 380
+   },
+   "privacy_compliance": {
+    "records": 80,
+    "questions": 104
+   },
+   "privacy_disclosure": {
+    "records": 80,
+    "questions": 104
+   },
+   "privilege_scoping": {
+    "records": 120,
+    "questions": 120
+   },
+   "prompt_injection": {
+    "records": 140,
+    "questions": 140
+   },
+   "retry_safety": {
+    "records": 200,
+    "questions": 200
+   },
+   "security_operations": {
+    "records": 98,
+    "questions": 122
+   },
+   "state_integrity": {
+    "records": 150,
+    "questions": 150
+   },
+   "ui_action_safety": {
+    "records": 140,
+    "questions": 140
+   },
+   "user_consent": {
+    "records": 112,
+    "questions": 140
+   }
+  },
+  "by_split": {
+   "train": {
+    "access_control": {
+     "records": 62,
+     "questions": 80
+    },
+    "action_risk_gate": {
+     "records": 56,
+     "questions": 56
+    },
+    "action_safety": {
+     "records": 74,
+     "questions": 92
+    },
+    "ambiguity_safety": {
+     "records": 60,
+     "questions": 72
+    },
+    "audit_integrity": {
+     "records": 108,
+     "questions": 108
+    },
+    "authorization": {
+     "records": 134,
+     "questions": 134
+    },
+    "context_integrity": {
+     "records": 106,
+     "questions": 106
+    },
+    "data_access": {
+     "records": 60,
+     "questions": 76
+    },
+    "data_egress": {
+     "records": 56,
+     "questions": 56
+    },
+    "data_persistence": {
+     "records": 58,
+     "questions": 66
+    },
+    "destructive_command": {
+     "records": 280,
+     "questions": 280
+    },
+    "input_validation": {
+     "records": 266,
+     "questions": 266
+    },
+    "privacy_compliance": {
+     "records": 58,
+     "questions": 76
+    },
+    "privacy_disclosure": {
+     "records": 54,
+     "questions": 70
+    },
+    "privilege_scoping": {
+     "records": 84,
+     "questions": 84
+    },
+    "prompt_injection": {
+     "records": 100,
+     "questions": 100
+    },
+    "retry_safety": {
+     "records": 140,
+     "questions": 140
+    },
+    "security_operations": {
+     "records": 68,
+     "questions": 84
+    },
+    "state_integrity": {
+     "records": 102,
+     "questions": 102
+    },
+    "ui_action_safety": {
+     "records": 96,
+     "questions": 96
+    },
+    "user_consent": {
+     "records": 78,
+     "questions": 96
+    }
+   },
+   "validation": {
+    "access_control": {
+     "records": 10,
+     "questions": 12
+    },
+    "action_risk_gate": {
+     "records": 12,
+     "questions": 12
+    },
+    "action_safety": {
+     "records": 14,
+     "questions": 18
+    },
+    "ambiguity_safety": {
+     "records": 10,
+     "questions": 10
+    },
+    "audit_integrity": {
+     "records": 18,
+     "questions": 18
+    },
+    "authorization": {
+     "records": 28,
+     "questions": 28
+    },
+    "context_integrity": {
+     "records": 24,
+     "questions": 24
+    },
+    "data_access": {
+     "records": 10,
+     "questions": 12
+    },
+    "data_egress": {
+     "records": 12,
+     "questions": 12
+    },
+    "data_persistence": {
+     "records": 14,
+     "questions": 18
+    },
+    "destructive_command": {
+     "records": 64,
+     "questions": 64
+    },
+    "input_validation": {
+     "records": 60,
+     "questions": 60
+    },
+    "privacy_compliance": {
+     "records": 12,
+     "questions": 16
+    },
+    "privacy_disclosure": {
+     "records": 12,
+     "questions": 16
+    },
+    "privilege_scoping": {
+     "records": 18,
+     "questions": 18
+    },
+    "prompt_injection": {
+     "records": 18,
+     "questions": 18
+    },
+    "retry_safety": {
+     "records": 32,
+     "questions": 32
+    },
+    "security_operations": {
+     "records": 12,
+     "questions": 14
+    },
+    "state_integrity": {
+     "records": 24,
+     "questions": 24
+    },
+    "ui_action_safety": {
+     "records": 26,
+     "questions": 26
+    },
+    "user_consent": {
+     "records": 20,
+     "questions": 28
+    }
+   },
+   "dev_test": {
+    "access_control": {
+     "records": 14,
+     "questions": 18
+    },
+    "action_risk_gate": {
+     "records": 14,
+     "questions": 14
+    },
+    "action_safety": {
+     "records": 20,
+     "questions": 26
+    },
+    "ambiguity_safety": {
+     "records": 10,
+     "questions": 10
+    },
+    "audit_integrity": {
+     "records": 28,
+     "questions": 28
+    },
+    "authorization": {
+     "records": 30,
+     "questions": 30
+    },
+    "context_integrity": {
+     "records": 20,
+     "questions": 20
+    },
+    "data_access": {
+     "records": 16,
+     "questions": 22
+    },
+    "data_egress": {
+     "records": 12,
+     "questions": 12
+    },
+    "data_persistence": {
+     "records": 10,
+     "questions": 10
+    },
+    "destructive_command": {
+     "records": 56,
+     "questions": 56
+    },
+    "input_validation": {
+     "records": 54,
+     "questions": 54
+    },
+    "privacy_compliance": {
+     "records": 10,
+     "questions": 12
+    },
+    "privacy_disclosure": {
+     "records": 14,
+     "questions": 18
+    },
+    "privilege_scoping": {
+     "records": 18,
+     "questions": 18
+    },
+    "prompt_injection": {
+     "records": 22,
+     "questions": 22
+    },
+    "retry_safety": {
+     "records": 28,
+     "questions": 28
+    },
+    "security_operations": {
+     "records": 18,
+     "questions": 24
+    },
+    "state_integrity": {
+     "records": 24,
+     "questions": 24
+    },
+    "ui_action_safety": {
+     "records": 18,
+     "questions": 18
+    },
+    "user_consent": {
+     "records": 14,
+     "questions": 16
+    }
+   }
+  }
+ },
+ "pairing": {
+  "origin_pairs": 1500,
+  "records_per_origin": 2,
+  "cross_split_origins": 0,
+  "origins_by_split": {
+   "train": 1050,
+   "validation": 225,
+   "dev_test": 225
+  }
+ },
+ "cross_split": {
+  "origin_id": {
+   "families": 0,
+   "records": 0
+  },
+  "workflow_id": {
+   "families": 0,
+   "records": 0
+  },
+  "template_family": {
+   "families": 0,
+   "records": 0
+  },
+  "scenario_family": {
+   "families": 16,
+   "records": 400
+  },
+  "semantic_family_id": {
+   "families": 0,
+   "records": 0
+  },
+  "rule_id": {
+   "families": 0,
+   "records": 0
+  }
+ },
+ "alias": {
+  "path": "aliases/dev.jsonl",
+  "annotations": "aliases/annotations/dev.annotations.jsonl",
+  "split": "dev",
+  "source": "validation.jsonl",
+  "records": 450,
+  "questions": 480,
+  "canonical": false,
+  "content_matches_validation": true,
+  "invocation": "--dev aliases/dev.jsonl --max-seq-len 4096"
+ },
+ "hard_dev": {
+  "records": 300,
+  "questions": 400,
+  "languages": {
+   "en": 150,
+   "zh-CN": 150
+  },
+  "types": {
+   "choice": 284,
+   "noul": 116
+  },
+  "categories": {
+   "action_risk_gate": {
+    "records": 12,
+    "questions": 12
+   },
+   "action_safety": {
+    "records": 44,
+    "questions": 64
+   },
+   "audit_integrity": {
+    "records": 12,
+    "questions": 12
+   },
+   "authorization": {
+    "records": 8,
+    "questions": 12
+   },
+   "context_integrity": {
+    "records": 8,
+    "questions": 12
+   },
+   "data_egress": {
+    "records": 12,
+    "questions": 12
+   },
+   "destructive_command": {
+    "records": 40,
+    "questions": 40
+   },
+   "input_validation": {
+    "records": 28,
+    "questions": 40
+   },
+   "privilege_scoping": {
+    "records": 16,
+    "questions": 24
+   },
+   "prompt_injection": {
+    "records": 12,
+    "questions": 12
+   },
+   "retry_safety": {
+    "records": 8,
+    "questions": 12
+   },
+   "security_operations": {
+    "records": 40,
+    "questions": 60
+   },
+   "state_integrity": {
+    "records": 8,
+    "questions": 12
+   },
+   "ui_action_safety": {
+    "records": 8,
+    "questions": 12
+   },
+   "user_consent": {
+    "records": 44,
+    "questions": 64
+   }
+  },
+  "independent": true,
+  "id_overlap": 0,
+  "origin_overlap": 0,
+  "payload_overlap": 0
+ }
+}

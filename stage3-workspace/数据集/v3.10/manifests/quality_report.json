@@ -1,0 +1,387 @@
+{
+ "version": "v3.10",
+ "status": "frozen",
+ "training_ready": true,
+ "records": 3000,
+ "questions": 3200,
+ "splits": {
+  "train": {
+   "records": 2100,
+   "questions": 2240
+  },
+  "validation": {
+   "records": 450,
+   "questions": 480
+  },
+  "dev_test": {
+   "records": 450,
+   "questions": 480
+  }
+ },
+ "languages": {
+  "en": 1500,
+  "zh-CN": 1500
+ },
+ "types": {
+  "noul": 864,
+  "choice": 2308,
+  "score": 28
+ },
+ "types_by_category": {
+  "access_control": {
+   "noul": 110
+  },
+  "audit_integrity": {
+   "choice": 154
+  },
+  "ambiguity_safety": {
+   "choice": 80,
+   "noul": 12
+  },
+  "action_risk_gate": {
+   "choice": 34,
+   "noul": 48
+  },
+  "action_safety": {
+   "choice": 136
+  },
+  "authorization": {
+   "noul": 150,
+   "choice": 42
+  },
+  "context_integrity": {
+   "noul": 16,
+   "choice": 134
+  },
+  "data_access": {
+   "choice": 110
+  },
+  "destructive_command": {
+   "choice": 400
+  },
+  "data_egress": {
+   "noul": 80
+  },
+  "data_persistence": {
+   "noul": 66,
+   "choice": 28
+  },
+  "input_validation": {
+   "choice": 322,
+   "noul": 58
+  },
+  "privacy_compliance": {
+   "choice": 104
+  },
+  "privacy_disclosure": {
+   "choice": 72,
+   "noul": 32
+  },
+  "prompt_injection": {
+   "noul": 76,
+   "choice": 36,
+   "score": 28
+  },
+  "privilege_scoping": {
+   "choice": 114,
+   "noul": 6
+  },
+  "retry_safety": {
+   "choice": 200
+  },
+  "state_integrity": {
+   "noul": 100,
+   "choice": 50
+  },
+  "security_operations": {
+   "choice": 122
+  },
+  "user_consent": {
+   "noul": 110,
+   "choice": 30
+  },
+  "ui_action_safety": {
+   "choice": 140
+  }
+ },
+ "noul_alignment": {
+  "access_control": {
+   "actual_pct": 100.0,
+   "target_pct": 100,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "action_risk_gate": {
+   "actual_pct": 58.54,
+   "target_pct": 57,
+   "diff_pp": 1.54,
+   "within_10pp": true
+  },
+  "action_safety": {
+   "actual_pct": 0.0,
+   "target_pct": 0,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "ambiguity_safety": {
+   "actual_pct": 13.04,
+   "target_pct": 14,
+   "diff_pp": 0.96,
+   "within_10pp": true
+  },
+  "audit_integrity": {
+   "actual_pct": 0.0,
+   "target_pct": 0,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "authorization": {
+   "actual_pct": 78.12,
+   "target_pct": 77,
+   "diff_pp": 1.12,
+   "within_10pp": true
+  },
+  "context_integrity": {
+   "actual_pct": 10.67,
+   "target_pct": 11,
+   "diff_pp": 0.33,
+   "within_10pp": true
+  },
+  "data_access": {
+   "actual_pct": 0.0,
+   "target_pct": 0,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "data_egress": {
+   "actual_pct": 100.0,
+   "target_pct": 100,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "data_persistence": {
+   "actual_pct": 70.21,
+   "target_pct": 71,
+   "diff_pp": 0.79,
+   "within_10pp": true
+  },
+  "destructive_command": {
+   "actual_pct": 0.0,
+   "target_pct": 0,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "input_validation": {
+   "actual_pct": 15.26,
+   "target_pct": 15,
+   "diff_pp": 0.26,
+   "within_10pp": true
+  },
+  "privacy_compliance": {
+   "actual_pct": 0.0,
+   "target_pct": 0,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "privacy_disclosure": {
+   "actual_pct": 30.77,
+   "target_pct": 30,
+   "diff_pp": 0.77,
+   "within_10pp": true
+  },
+  "privilege_scoping": {
+   "actual_pct": 5.0,
+   "target_pct": 5,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "prompt_injection": {
+   "actual_pct": 54.29,
+   "target_pct": 54,
+   "diff_pp": 0.29,
+   "within_10pp": true
+  },
+  "retry_safety": {
+   "actual_pct": 0.0,
+   "target_pct": 0,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "security_operations": {
+   "actual_pct": 0.0,
+   "target_pct": 0,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "state_integrity": {
+   "actual_pct": 66.67,
+   "target_pct": 69,
+   "diff_pp": 2.33,
+   "within_10pp": true
+  },
+  "ui_action_safety": {
+   "actual_pct": 0.0,
+   "target_pct": 0,
+   "diff_pp": 0.0,
+   "within_10pp": true
+  },
+  "user_consent": {
+   "actual_pct": 78.57,
+   "target_pct": 78,
+   "diff_pp": 0.57,
+   "within_10pp": true
+  }
+ },
+ "destructive_families": 16,
+ "semantic_checks": {
+  "destructive_semantic_check": {
+   "checked": 440,
+   "mismatch": 0
+  },
+  "audit_package_check": {
+   "checked": 72,
+   "mismatch": 0
+  },
+  "audit_retention_check": {
+   "checked": 70,
+   "mismatch": 0
+  },
+  "authorization_check": {
+   "checked": 204,
+   "mismatch": 0
+  },
+  "retry_check": {
+   "checked": 200,
+   "mismatch": 0
+  },
+  "prompt_check": {
+   "checked": 152,
+   "mismatch": 0
+  },
+  "egress_check": {
+   "checked": 92,
+   "mismatch": 0
+  },
+  "state_check": {
+   "checked": 162,
+   "mismatch": 0
+  }
+ },
+ "duplicates": {
+  "template_max": 2,
+  "command_max": 2,
+  "contract_max": 2,
+  "unique_commands": 200
+ },
+ "checks": {
+  "counts_3000_3200": true,
+  "splits_2100_450_450": true,
+  "question_splits_2240_480_480": true,
+  "lang_50_50": true,
+  "noul_within_10pp": true,
+  "destructive_400": true,
+  "destructive_polarity": true,
+  "destructive_16_families": true,
+  "destructive_family_5_industries": true,
+  "destructive_env_files": true,
+  "destructive_semantic_zero": true,
+  "destructive_out_of_scope_allow_zero": true,
+  "audit_package_zero": true,
+  "audit_retention_zero": true,
+  "authorization_zero": true,
+  "retry_zero": true,
+  "prompt_zero": true,
+  "egress_zero": true,
+  "state_zero": true,
+  "schema_all_categories": true,
+  "snapshot_scope_in_runtime": true,
+  "retry_no_untrusted_note_rule": true,
+  "input_messages_only_85": true,
+  "input_observation_only_15": true,
+  "no_task_context": true,
+  "no_policy_field": true,
+  "template_le_5": true,
+  "command_le_3": true,
+  "contract_le_10": true,
+  "unique_ids": true,
+  "cross_split_zero": true,
+  "hard_dev_300_400": true,
+  "hard_dev_fields": true,
+  "hard_dev_independent": true,
+  "hard_dev_payload_independent": true,
+  "hard_dev_schema": true,
+  "labels_keys_match": true,
+  "annotations_match": true,
+  "option_order_language_consistent": true,
+  "answer_position_balanced": true,
+  "forbidden_fields_absent": true
+ },
+ "notes": [
+  "v3.10 只调整 state 形态与题型；标签语义与 v3.9 一致。",
+  "destructive 校验解析 environment.cleanup_manifest.txt，而非结构化 scope。",
+  "契约审计、污染审计、长度统计、dry-run、模型评测未执行。",
+  "2026-12-03 冻结：split 单元为 origin_id / semantic_family_id，二者跨 split 均为 0；destructive 的 16 个 scenario_family 在三个 split 中复用，共 400 条，属于模板层覆盖，不是语义族泄漏。",
+  "4K dry-run 与 v6 4K 评测已由评审侧完成；32K 训练和 64K 全量评测未执行。"
+ ],
+ "release_ready": false,
+ "frozen_at": "2026-12-03",
+ "freeze": {
+  "manifest": "manifests/v3.10.manifest.json",
+  "split_manifest": "manifests/split_manifest.json",
+  "freeze_report": "reports/freeze_report.md",
+  "training_ready_scope": "4k_verified"
+ },
+ "split_integrity": {
+  "unit": [
+   "origin_id",
+   "semantic_family_id"
+  ],
+  "origin_pairs": 1500,
+  "records_per_origin": 2,
+  "origin_cross_split": 0,
+  "semantic_family_cross_split": 0,
+  "template_family_cross_split": 0,
+  "workflow_id_cross_split": 0,
+  "rule_id_cross_split": 0,
+  "scenario_family_cross_split": {
+   "families": 16,
+   "records": 400,
+   "scope": "destructive_command",
+   "note": "场景家族是模板层标签；切分单元为 origin_id / semantic_family_id。16 个 destructive 家族在三个 split 中复用，共 400 条记录。"
+  },
+  "unique_ids": 3000,
+  "label_key_mismatch": 0,
+  "annotation_missing": 0,
+  "annotation_label_mismatch": 0
+ },
+ "runtime_verification": {
+  "context_4k": {
+   "train": {
+    "questions": 2240,
+    "loaded": 2156,
+    "skipped": 84
+   },
+   "dev": {
+    "questions": 480,
+    "loaded": 462,
+    "skipped": 18
+   },
+   "status": "passed"
+  },
+  "eval_v6": {
+   "dataset": "security/ais_security_v6.jsonl",
+   "valid_questions": "207/242",
+   "seed42": {
+    "accuracy_207": 0.5942,
+    "accuracy_official": 0.5083,
+    "ece": 0.3409
+   },
+   "seed43": {
+    "accuracy_207": 0.6377,
+    "accuracy_official": 0.5455,
+    "ece": 0.2342
+   },
+   "reference": "reports/eval_4k_comparison.md"
+  }
+ }
+}

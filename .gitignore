@@ -22,14 +22,16 @@ test-results/
 playwright-report/
 .DS_Store
 
-# Stage 3 working datasets: only the frozen v3.4-rev1 revision is tracked.
+# Stage 3 working datasets: frozen revisions are tracked.
 stage3-workspace/数据集/*
 !stage3-workspace/数据集/v3.4-rev1/
+!stage3-workspace/数据集/v3.10/
 
 # Held-out evaluation raw output stays out of the repository.
 stage3-workspace/数据集/v3.4-rev1/training_runs/*/eval-v6/**/raw.jsonl
 stage3-workspace/数据集/v3.4-rev1/training_runs/*/eval-v6/**/scores_scores.jsonl
 stage3-workspace/数据集/v3.4-rev1/training_runs/*/eval-v6/**/scores_failures.md
+stage3-workspace/数据集/v3.10/eval-4k-*/
 
 # Local agent tooling.
 .opencode/

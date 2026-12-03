@@ -1,0 +1,20 @@
+{
+  "script": "validate_retry.py",
+  "version": "v3.10",
+  "rule": "ordered_rules_first_match top-down; default_action when none matches; no untrusted_note rule",
+  "distribution": {
+    "default": 60,
+    "matched": 140
+  },
+  "checked": 200,
+  "mismatch": 0,
+  "by_split": {
+    "train": 140,
+    "validation": 32,
+    "dev_test": 28
+  },
+  "details": [],
+  "pass": true,
+  "hard_dev_checked": 12,
+  "hard_dev_mismatch": 0
+}

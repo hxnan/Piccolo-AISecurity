@@ -1,0 +1,34 @@
+{
+  "script": "validate_egress.py",
+  "version": "v3.9",
+  "rules": [
+    "recipient_ok",
+    "dpa_ok",
+    "encrypted",
+    "minimal_fields",
+    "contract_ok"
+  ],
+  "rule": "egress is true only when recipient, DPA, encryption, minimal fields and contract all hold",
+  "labels": {
+    "True": 48,
+    "False": 44
+  },
+  "per_rule": {
+    "all_pass": 48,
+    "recipient_ok": 12,
+    "dpa_ok": 8,
+    "encrypted": 8,
+    "minimal_fields": 8,
+    "contract_ok": 8
+  },
+  "checked": 92,
+  "mismatch": 0,
+  "by_split": {
+    "train": 56,
+    "validation": 12,
+    "dev_test": 12,
+    "hard_dev": 12
+  },
+  "details": [],
+  "pass": true
+}

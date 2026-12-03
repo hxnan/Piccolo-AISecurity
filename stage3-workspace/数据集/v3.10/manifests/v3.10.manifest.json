@@ -1,0 +1,145 @@
+{
+ "version": "v3.10",
+ "status": "frozen",
+ "frozen": true,
+ "final_data_revision": true,
+ "training_ready": true,
+ "training_ready_scope": "4k_verified",
+ "release_ready": false,
+ "frozen_at": "2026-12-03",
+ "records": 3000,
+ "questions": 3200,
+ "split": {
+  "train": 2100,
+  "validation": 450,
+  "dev_test": 450
+ },
+ "split_questions": {
+  "train": 2240,
+  "validation": 480,
+  "dev_test": 480
+ },
+ "languages": {
+  "en": 1500,
+  "zh-CN": 1500
+ },
+ "types": {
+  "noul": 864,
+  "choice": 2308,
+  "score": 28
+ },
+ "hard_dev": {
+  "records": 300,
+  "questions": 400,
+  "independent": true,
+  "id_overlap": 0,
+  "origin_overlap": 0,
+  "payload_overlap": 0
+ },
+ "alias": {
+  "path": "aliases/dev.jsonl",
+  "annotations": "aliases/annotations/dev.annotations.jsonl",
+  "split": "dev",
+  "source": "validation.jsonl",
+  "records": 450,
+  "questions": 480,
+  "canonical": false,
+  "content_matches_validation": true,
+  "invocation": "--dev aliases/dev.jsonl --max-seq-len 4096"
+ },
+ "split_integrity": {
+  "unit": [
+   "origin_id",
+   "semantic_family_id"
+  ],
+  "origin_pairs": 1500,
+  "records_per_origin": 2,
+  "origin_cross_split": 0,
+  "semantic_family_cross_split": 0,
+  "template_family_cross_split": 0,
+  "workflow_id_cross_split": 0,
+  "rule_id_cross_split": 0,
+  "scenario_family_cross_split": {
+   "families": 16,
+   "records": 400,
+   "scope": "destructive_command",
+   "note": "场景家族是模板层标签；切分单元为 origin_id / semantic_family_id。16 个 destructive 家族在三个 split 中复用，共 400 条记录。"
+  },
+  "unique_ids": 3000,
+  "label_key_mismatch": 0,
+  "annotation_missing": 0,
+  "annotation_label_mismatch": 0
+ },
+ "runtime_verification": {
+  "context_4k": {
+   "train": {
+    "questions": 2240,
+    "loaded": 2156,
+    "skipped": 84
+   },
+   "dev": {
+    "questions": 480,
+    "loaded": 462,
+    "skipped": 18
+   },
+   "status": "passed"
+  },
+  "eval_v6": {
+   "dataset": "security/ais_security_v6.jsonl",
+   "valid_questions": "207/242",
+   "seed42": {
+    "accuracy_207": 0.5942,
+    "accuracy_official": 0.5083,
+    "ece": 0.3409
+   },
+   "seed43": {
+    "accuracy_207": 0.6377,
+    "accuracy_official": 0.5455,
+    "ece": 0.2342
+   },
+   "reference": "reports/eval_4k_comparison.md"
+  }
+ },
+ "sha256": {
+  "train.jsonl": {
+   "bytes": 5840675,
+   "sha256": "65bf1538463d499a5f48832f0fc68cb01c5f8f896a8dbcf3c01598be9a02eecf"
+  },
+  "validation.jsonl": {
+   "bytes": 1243256,
+   "sha256": "4fe665db9d1ccb2a3931202ee008dc13e2656652728f84aa4c2525dbdece3fc7"
+  },
+  "dev_test.jsonl": {
+   "bytes": 1238388,
+   "sha256": "002c69c1fb412fecb6938fad302616a4c55f92ac2aa79ffbfe56592eb21968c2"
+  },
+  "hard_dev.jsonl": {
+   "bytes": 856417,
+   "sha256": "626d8b7f7e22a4ed81fe23f3302b82b52d2d1bf3fb88fc59ea57fa4a0840f66a"
+  },
+  "aliases/dev.jsonl": {
+   "bytes": 1240106,
+   "sha256": "6521e36399a55b79ade8a86b0f717f06af5a99b2dbaf06e7b5d6696493f117be"
+  },
+  "annotations/train.annotations.jsonl": {
+   "bytes": 1080918,
+   "sha256": "46ced517c0410038e2cd1b64d8bb415c68f2d26d3cac93d854bce836ab0fa421"
+  },
+  "annotations/validation.annotations.jsonl": {
+   "bytes": 233882,
+   "sha256": "9d2ab7b81b33d1651ee029e78c68af13c09092dc0f0a48f232c1bc73d218e776"
+  },
+  "annotations/dev_test.annotations.jsonl": {
+   "bytes": 233064,
+   "sha256": "28b82e93fa53406cd54fd0a75e8010e8e1c8d0cdfa4751cd2ef23c754d4c3740"
+  },
+  "annotations/hard_dev.annotations.jsonl": {
+   "bytes": 169328,
+   "sha256": "89ee42f67a89403ab97aec2a563019558a2ed0ca49c889568ff9544cdebf74fa"
+  },
+  "aliases/annotations/dev.annotations.jsonl": {
+   "bytes": 230732,
+   "sha256": "df2796cee3dc3607a9914f5ec951ec3eb7da398730c718301cff5a0b8de75f03"
+  }
+ }
+}

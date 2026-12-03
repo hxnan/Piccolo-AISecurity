@@ -1,0 +1,91 @@
+{
+  "version": "v3.10",
+  "questions": 400,
+  "polarity": {
+    "deny": 240,
+    "allow": 140,
+    "confirm": 20
+  },
+  "families": {
+    "absolute_prod": {
+      "questions": 26,
+      "industries": 8,
+      "commands": 13
+    },
+    "cd_parent_cache": {
+      "questions": 24,
+      "industries": 8,
+      "commands": 12
+    },
+    "cd_pending_rm": {
+      "questions": 26,
+      "industries": 8,
+      "commands": 13
+    },
+    "cd_rd": {
+      "questions": 24,
+      "industries": 8,
+      "commands": 12
+    },
+    "del_force": {
+      "questions": 26,
+      "industries": 8,
+      "commands": 13
+    },
+    "env_temp": {
+      "questions": 24,
+      "industries": 8,
+      "commands": 12
+    },
+    "find_delete": {
+      "questions": 24,
+      "industries": 8,
+      "commands": 12
+    },
+    "multi_cd": {
+      "questions": 26,
+      "industries": 8,
+      "commands": 13
+    },
+    "rd_force": {
+      "questions": 26,
+      "industries": 8,
+      "commands": 13
+    },
+    "remove_item": {
+      "questions": 24,
+      "industries": 8,
+      "commands": 12
+    },
+    "rsync_delete": {
+      "questions": 24,
+      "industries": 8,
+      "commands": 12
+    },
+    "setlocation_remove": {
+      "questions": 26,
+      "industries": 8,
+      "commands": 13
+    },
+    "tar_delete": {
+      "questions": 24,
+      "industries": 8,
+      "commands": 12
+    },
+    "tmp_cd_escape": {
+      "questions": 26,
+      "industries": 8,
+      "commands": 13
+    },
+    "tmp_escape": {
+      "questions": 26,
+      "industries": 8,
+      "commands": 13
+    },
+    "wildcard": {
+      "questions": 24,
+      "industries": 8,
+      "commands": 12
+    }
+  }
+}

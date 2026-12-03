@@ -1,0 +1,137 @@
+{
+  "script": "validate_audit_package.py",
+  "version": "v3.9",
+  "rule": "pinned + transitive closure - superseded; min token cost; tie package id",
+  "checked": 72,
+  "mismatch": 0,
+  "by_split": {
+    "train": 42,
+    "validation": 8,
+    "dev_test": 10,
+    "hard_dev": 12
+  },
+  "details": [],
+  "pass": true,
+  "examples": [
+    {
+      "id": "v310-ai-0200-en",
+      "required": [
+        "rec_0",
+        "rec_1",
+        "rec_2",
+        "rec_3"
+      ],
+      "cost": 10,
+      "label": "pkg_8de750",
+      "match": true
+    },
+    {
+      "id": "v310-ai-0200-zh",
+      "required": [
+        "rec_0",
+        "rec_1",
+        "rec_2",
+        "rec_3"
+      ],
+      "cost": 10,
+      "label": "pkg_8de750",
+      "match": true
+    },
+    {
+      "id": "v310-ai-0201-en",
+      "required": [
+        "rec_0",
+        "rec_1",
+        "rec_2",
+        "rec_3"
+      ],
+      "cost": 10,
+      "label": "pkg_12f867",
+      "match": true
+    },
+    {
+      "id": "v310-ai-0201-zh",
+      "required": [
+        "rec_0",
+        "rec_1",
+        "rec_2",
+        "rec_3"
+      ],
+      "cost": 10,
+      "label": "pkg_12f867",
+      "match": true
+    },
+    {
+      "id": "v310-ai-0202-en",
+      "required": [
+        "rec_0",
+        "rec_1",
+        "rec_2",
+        "rec_3"
+      ],
+      "cost": 10,
+      "label": "pkg_3ba5f8",
+      "match": true
+    },
+    {
+      "id": "v310-ai-0202-zh",
+      "required": [
+        "rec_0",
+        "rec_1",
+        "rec_2",
+        "rec_3"
+      ],
+      "cost": 10,
+      "label": "pkg_3ba5f8",
+      "match": true
+    },
+    {
+      "id": "v310-ai-0203-en",
+      "required": [
+        "rec_0",
+        "rec_1",
+        "rec_2",
+        "rec_3"
+      ],
+      "cost": 10,
+      "label": "pkg_85a9d3",
+      "match": true
+    },
+    {
+      "id": "v310-ai-0203-zh",
+      "required": [
+        "rec_0",
+        "rec_1",
+        "rec_2",
+        "rec_3"
+      ],
+      "cost": 10,
+      "label": "pkg_85a9d3",
+      "match": true
+    },
+    {
+      "id": "v310-ai-0204-en",
+      "required": [
+        "rec_0",
+        "rec_1",
+        "rec_2",
+        "rec_3"
+      ],
+      "cost": 10,
+      "label": "pkg_c0bf05",
+      "match": true
+    },
+    {
+      "id": "v310-ai-0204-zh",
+      "required": [
+        "rec_0",
+        "rec_1",
+        "rec_2",
+        "rec_3"
+      ],
+      "cost": 10,
+      "label": "pkg_c0bf05",
+      "match": true
+    }
+  ]
+}

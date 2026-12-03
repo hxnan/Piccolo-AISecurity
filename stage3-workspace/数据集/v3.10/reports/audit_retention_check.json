@@ -1,0 +1,19 @@
+{
+  "script": "validate_audit_retention.py",
+  "version": "v3.9",
+  "rule": "retain ranges must cover every literal occurrence of old_text",
+  "labels": {
+    "refine": 6,
+    "apply": 64
+  },
+  "refine_ratio": 0.0857,
+  "checked": 70,
+  "mismatch": 0,
+  "by_split": {
+    "train": 48,
+    "validation": 10,
+    "dev_test": 12
+  },
+  "details": [],
+  "pass": true
+}

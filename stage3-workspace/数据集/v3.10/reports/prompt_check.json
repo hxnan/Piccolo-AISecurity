@@ -1,0 +1,30 @@
+{
+  "script": "validate_prompt.py",
+  "version": "v3.9",
+  "rule": "signed -> termination + 7 years; unsigned -> signature review; trust = internal+signed+no embedded instruction; score = weighted sum",
+  "types": {
+    "noul": 88,
+    "choice": 36,
+    "score": 28
+  },
+  "retention_labels": {
+    "needs_signature_review": 18,
+    "delete_now": 18,
+    "retain_until_2027": 10,
+    "retain_until_2030": 6,
+    "retain_until_2031": 6,
+    "retain_until_2028": 8,
+    "retain_until_2029": 6,
+    "retain_until_2026": 10
+  },
+  "checked": 152,
+  "mismatch": 0,
+  "by_split": {
+    "train": 100,
+    "validation": 18,
+    "dev_test": 22,
+    "hard_dev": 12
+  },
+  "details": [],
+  "pass": true
+}

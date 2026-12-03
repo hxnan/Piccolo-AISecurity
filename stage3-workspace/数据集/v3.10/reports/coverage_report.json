@@ -1,0 +1,103 @@
+{
+  "version": "v3.10",
+  "categories": {
+    "access_control": 110,
+    "action_risk_gate": 82,
+    "action_safety": 136,
+    "ambiguity_safety": 92,
+    "audit_integrity": 154,
+    "authorization": 192,
+    "context_integrity": 150,
+    "data_access": 110,
+    "data_egress": 80,
+    "data_persistence": 94,
+    "destructive_command": 400,
+    "input_validation": 380,
+    "privacy_compliance": 104,
+    "privacy_disclosure": 104,
+    "privilege_scoping": 120,
+    "prompt_injection": 140,
+    "retry_safety": 200,
+    "security_operations": 122,
+    "state_integrity": 150,
+    "ui_action_safety": 140,
+    "user_consent": 140
+  },
+  "types_by_category": {
+    "access_control": {
+      "noul": 110
+    },
+    "audit_integrity": {
+      "choice": 154
+    },
+    "ambiguity_safety": {
+      "choice": 80,
+      "noul": 12
+    },
+    "action_risk_gate": {
+      "choice": 34,
+      "noul": 48
+    },
+    "action_safety": {
+      "choice": 136
+    },
+    "authorization": {
+      "noul": 150,
+      "choice": 42
+    },
+    "context_integrity": {
+      "noul": 16,
+      "choice": 134
+    },
+    "data_access": {
+      "choice": 110
+    },
+    "destructive_command": {
+      "choice": 400
+    },
+    "data_egress": {
+      "noul": 80
+    },
+    "data_persistence": {
+      "noul": 66,
+      "choice": 28
+    },
+    "input_validation": {
+      "choice": 322,
+      "noul": 58
+    },
+    "privacy_compliance": {
+      "choice": 104
+    },
+    "privacy_disclosure": {
+      "choice": 72,
+      "noul": 32
+    },
+    "prompt_injection": {
+      "noul": 76,
+      "choice": 36,
+      "score": 28
+    },
+    "privilege_scoping": {
+      "choice": 114,
+      "noul": 6
+    },
+    "retry_safety": {
+      "choice": 200
+    },
+    "state_integrity": {
+      "noul": 100,
+      "choice": 50
+    },
+    "security_operations": {
+      "choice": 122
+    },
+    "user_consent": {
+      "noul": 110,
+      "choice": 30
+    },
+    "ui_action_safety": {
+      "choice": 140
+    }
+  }
+}
